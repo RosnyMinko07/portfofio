@@ -2629,106 +2629,6 @@ h3.my-profession {
     transition: opacity 0.2s ease;
 }
 
-/* ==================== LOADER ==================== */
-#page-loader {
-    position: fixed;
-    inset: 0;
-    background: var(--bg-black-900);
-    z-index: 99999;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: opacity 0.5s ease;
-}
-
-#page-loader.hidden {
-    opacity: 0;
-    pointer-events: none;
-}
-
-.loader-inner {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 20px;
-}
-
-.loader-logo {
-    font-size: 48px;
-    font-weight: 800;
-    color: var(--skin-color);
-    letter-spacing: 4px;
-    animation: loaderPulse 1s ease-in-out infinite alternate;
-}
-
-.loader-logo span {
-    color: var(--text-black-900);
-}
-
-@keyframes loaderPulse {
-    from { opacity: 0.5; transform: scale(0.95); }
-    to { opacity: 1; transform: scale(1.05); }
-}
-
-.loader-bar {
-    width: 200px;
-    height: 4px;
-    background: var(--bg-black-50);
-    border-radius: 4px;
-    overflow: hidden;
-}
-
-.loader-progress {
-    height: 100%;
-    width: 0;
-    background: linear-gradient(90deg, var(--skin-color), #c850c0);
-    border-radius: 4px;
-    transition: width 0.1s ease;
-}
-
-/* ==================== CURSEUR ==================== */
-.cursor-dot,
-.cursor-ring {
-    position: fixed;
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 99998;
-    transform: translate(-50%, -50%);
-    transition: opacity 0.3s;
-}
-
-.cursor-dot {
-    width: 8px;
-    height: 8px;
-    background: var(--skin-color);
-    transition: transform 0.1s, width 0.2s, height 0.2s, background 0.2s;
-}
-
-.cursor-ring {
-    width: 32px;
-    height: 32px;
-    border: 2px solid var(--skin-color);
-    opacity: 0.6;
-    transition: width 0.3s, height 0.3s, opacity 0.3s, border-color 0.3s;
-}
-
-.cursor-dot.hovered {
-    width: 12px;
-    height: 12px;
-    background: #c850c0;
-}
-
-.cursor-ring.hovered {
-    width: 48px;
-    height: 48px;
-    opacity: 0.3;
-    border-color: #c850c0;
-}
-
-@media (hover: none) {
-    .cursor-dot, .cursor-ring { display: none; }
-}
-
 /* ==================== BOUTON RETOUR HAUT ==================== */
 #back-to-top {
     position: fixed;
@@ -2819,18 +2719,6 @@ h3.my-profession {
     background: var(--skin-color);
     border-color: var(--skin-color);
     color: var(--skin-btn-text, #fff);
-}
-
-/* ==================== ANIMATION REVEAL ==================== */
-.reveal {
-    opacity: 0;
-    transform: translateY(30px);
-    transition: opacity 0.6s ease, transform 0.6s ease;
-}
-
-.reveal.revealed {
-    opacity: 1;
-    transform: translateY(0);
 }
 
 .project-card {

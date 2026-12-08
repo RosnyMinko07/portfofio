@@ -59,21 +59,31 @@
     })();
     </script>
     <link rel="stylesheet" href="css/walk3d.css">
+    <link rel="stylesheet" href="css/motion.css">
 </head>
 
 <body class="dark">
 
-    <!-- ===== LOADER ===== -->
-    <div id="page-loader">
-        <div class="loader-inner">
-            <div class="loader-logo">R<span>N</span></div>
-            <div class="loader-bar"><div class="loader-progress"></div></div>
+    <!-- ===== INTRO (rideaux) ===== -->
+    <div id="page-loader" role="button" tabindex="0" aria-label="Passer l'intro">
+        <div class="pl-panel pl-panel-accent" aria-hidden="true"></div>
+        <div class="pl-panel pl-panel-main">
+            <div class="pl-content">
+                <div class="pl-logo" aria-hidden="true"><span class="pl-mask"><span class="pl-word">Ros</span></span><span class="pl-mask"><span class="pl-word pl-em">Ny</span></span></div>
+                <p class="pl-tag">Développeur Web &amp; Mobile</p>
+            </div>
+            <span class="pl-count" aria-hidden="true">000</span>
+            <div class="pl-bar"><div class="pl-progress"></div></div>
         </div>
     </div>
+    <script>
+    /* filet de sécurité : si motion.js ne se charge pas, l'intro disparaît quand même */
+    setTimeout(function () { if (!window.gsap) { var l = document.getElementById('page-loader'); if (l) l.remove(); document.documentElement.classList.remove('is-loading'); } }, 8000);
+    </script>
 
     <!-- ===== CURSEUR PERSONNALISÉ ===== -->
-    <div class="cursor-dot"></div>
-    <div class="cursor-ring"></div>
+    <div class="cursor-dot" aria-hidden="true"></div>
+    <div class="cursor-label" aria-hidden="true"></div>
 
     <!-- ===== BOUTON RETOUR EN HAUT ===== -->
     <button id="back-to-top" title="Retour en haut">
@@ -1727,6 +1737,10 @@ document.addEventListener('keydown', function(e) {
     <script src="js/chatbot.js" defer></script>
     <script src="js/skills-orbit.js" defer></script>
     <script src="js/walk3d.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+    <script src="js/motion.js" defer></script>
 
     <!-- Animation barres de compétences -->
     <script>
@@ -1765,54 +1779,6 @@ document.addEventListener('keydown', function(e) {
     <!-- ===== SCRIPTS PRINCIPAUX ===== -->
     <script>
     document.addEventListener('DOMContentLoaded', function() {
-
-        // ===== LOADER =====
-        var loader = document.getElementById('page-loader');
-        var progress = loader ? loader.querySelector('.loader-progress') : null;
-        if (loader) {
-            var pct = 0;
-            var iv = setInterval(function() {
-                pct += Math.random() * 18;
-                if (pct >= 100) { pct = 100; clearInterval(iv); }
-                if (progress) progress.style.width = pct + '%';
-            }, 80);
-            window.addEventListener('load', function() {
-                if (progress) progress.style.width = '100%';
-                setTimeout(function() {
-                    loader.classList.add('hidden');
-                    setTimeout(function() { loader.style.display = 'none'; }, 500);
-                }, 400);
-            });
-        }
-
-        // ===== CURSEUR PERSONNALISÉ =====
-        var dot  = document.querySelector('.cursor-dot');
-        var ring = document.querySelector('.cursor-ring');
-        var mx = 0, my = 0, rx = 0, ry = 0;
-
-        document.addEventListener('mousemove', function(e) {
-            mx = e.clientX; my = e.clientY;
-            if (dot) { dot.style.left = mx + 'px'; dot.style.top = my + 'px'; }
-        });
-
-        function animRing() {
-            rx += (mx - rx) * 0.12;
-            ry += (my - ry) * 0.12;
-            if (ring) { ring.style.left = rx + 'px'; ring.style.top = ry + 'px'; }
-            requestAnimationFrame(animRing);
-        }
-        animRing();
-
-        document.querySelectorAll('a, button, .proj-btn, .skill-icon-card, .cert-card').forEach(function(el) {
-            el.addEventListener('mouseenter', function() {
-                if (dot)  dot.classList.add('hovered');
-                if (ring) ring.classList.add('hovered');
-            });
-            el.addEventListener('mouseleave', function() {
-                if (dot)  dot.classList.remove('hovered');
-                if (ring) ring.classList.remove('hovered');
-            });
-        });
 
         // ===== BOUTON RETOUR EN HAUT =====
         var backBtn = document.getElementById('back-to-top');
@@ -1907,25 +1873,6 @@ document.addEventListener('keydown', function(e) {
                     }
                 });
             });
-        });
-
-        // ===== ANIMATION AU SCROLL (reveal) =====
-        var revealEls = document.querySelectorAll('.reveal');
-        var revealObserver = new IntersectionObserver(function(entries) {
-            entries.forEach(function(entry) {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('revealed');
-                    revealObserver.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.1 });
-
-        revealEls.forEach(function(el) { revealObserver.observe(el); });
-
-        // Observer aussi les sections pour reveal
-        document.querySelectorAll('.service-item, .skill-pillar-card, .cert-card, .timeline-item').forEach(function(el) {
-            el.classList.add('reveal');
-            revealObserver.observe(el);
         });
 
     });
