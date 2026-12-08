@@ -36,7 +36,7 @@ html.walk .site-footer {
 
 /* Un bout de chemin à parcourir entre chaque section */
 html.walk .section:not(.home) {
-    margin-top: 60vh;
+    margin-top: 18vh;
 }
 
 /* Les sections deviennent des panneaux de verre posés au bord du chemin */
@@ -109,7 +109,7 @@ html.walk #portfolio > .container {
 
 /* ---------- Téléphone et tablette ---------- */
 html.walk-touch .section:not(.home) {
-    margin-top: 45vh;
+    margin-top: 12vh;
 }
 
 html.walk-touch .section:not(.home) > .container {

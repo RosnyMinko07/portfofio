@@ -304,3 +304,282 @@ html.lenis {
     .roll-inner,
     .btn.btn-fill::before { transition: none; }
 }
+
+/* =====================================================================
+   Projets : paquet de cartes (glisser, retourner, flèches)
+   ===================================================================== */
+.deck-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 620px;
+    margin: 10px auto 0;
+    padding: 0 15px;
+    outline: none;
+}
+
+.deck-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 5 / 4;
+    margin-top: 9%;
+}
+
+.portfolio.deck-mode .project-card {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    border-radius: 28px;
+    background: #1a202b;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 30px 70px -30px rgba(0, 0, 0, 0.85);
+    overflow: hidden;
+    touch-action: pan-y;
+    user-select: none;
+    will-change: transform;
+    transition: none;
+}
+
+.portfolio.deck-mode .project-card.is-filtered {
+    display: none;
+}
+
+.portfolio.deck-mode .project-card-header {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    flex-wrap: nowrap;
+    gap: 0;
+    padding: 14px;
+    min-height: 0;
+}
+
+.portfolio.deck-mode .project-cover {
+    flex: 1 1 auto;
+    min-height: 0;
+    aspect-ratio: auto;
+    border-radius: 18px;
+    cursor: inherit;
+    pointer-events: none;
+}
+
+.portfolio.deck-mode .project-cover img {
+    -webkit-user-drag: none;
+}
+
+.portfolio.deck-mode .project-card-info {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 4px;
+    padding: 16px 8px 4px;
+}
+
+.portfolio.deck-mode .project-card-info h2 {
+    margin: 0;
+    font-size: clamp(16px, 2.2vw, 21px);
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.portfolio.deck-mode .project-card-info .project-meta {
+    margin: 0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-black-700, #94a3b8);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.portfolio.deck-mode .project-meta i {
+    display: none;
+}
+
+/* galerie dépliable : remplacée par la galerie plein écran */
+.portfolio.deck-mode .proj-carousel {
+    display: none !important;
+}
+
+.deck-shade {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    background: #0b0e14;
+    opacity: 0;
+    pointer-events: none;
+    border-radius: inherit;
+}
+
+.deck-plus {
+    position: absolute;
+    top: 26px;
+    right: 26px;
+    z-index: 2;
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(15, 20, 28, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #fff;
+    font-size: 14px;
+    backdrop-filter: blur(6px);
+    pointer-events: none;
+}
+
+/* dos de la carte : s'ouvre en cercle depuis le point cliqué */
+.deck-back {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 26px 26px 22px;
+    background: var(--skin-color, #fff);
+    color: var(--skin-btn-text, #0f141c);
+    border-radius: inherit;
+    clip-path: circle(0% at 50% 50%);
+    overflow-y: auto;
+    user-select: text;
+}
+
+.deck-back h2 {
+    margin: 0 44px 0 0;
+    font-size: clamp(18px, 2.4vw, 24px);
+    font-weight: 700;
+    line-height: 1.2;
+    color: inherit;
+}
+
+.deck-back p {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: inherit;
+    opacity: 0.82;
+}
+
+.deck-back .deck-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.deck-back .project-tech-tag {
+    margin: 0;
+    background: transparent;
+    color: inherit;
+    border-color: rgba(15, 20, 28, 0.25);
+}
+
+.deck-back .project-card-btns {
+    margin-top: auto;
+    padding-top: 6px;
+}
+
+.deck-back .btn-images {
+    background: var(--skin-btn-text, #0f141c);
+    color: var(--skin-color, #fff);
+}
+
+.deck-back .btn-demo {
+    color: inherit;
+    border: 1px solid currentColor;
+}
+
+.deck-close {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 1px solid rgba(15, 20, 28, 0.2);
+    background: transparent;
+    color: inherit;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background 0.4s var(--ease-out-expo), color 0.4s var(--ease-out-expo);
+}
+
+.deck-close:hover {
+    background: var(--skin-btn-text, #0f141c);
+    color: var(--skin-color, #fff);
+}
+
+.deck-in {
+    opacity: 1;
+}
+
+/* flèches + compteur */
+.deck-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+.deck-arrow {
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: transparent;
+    color: var(--text-black-900, #fff);
+    font-size: 15px;
+    cursor: pointer;
+    transition: background 0.5s var(--ease-out-expo), color 0.5s var(--ease-out-expo), border-color 0.5s var(--ease-out-expo);
+}
+
+.deck-arrow:hover {
+    background: var(--skin-color, #fff);
+    color: var(--skin-btn-text, #0f141c);
+    border-color: var(--skin-color, #fff);
+}
+
+.deck-count {
+    min-width: 92px;
+    padding: 12px 18px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-align: center;
+    color: var(--text-black-900, #fff);
+}
+
+.deck-hint {
+    margin-top: 14px;
+    text-align: center;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-black-700, #94a3b8);
+}
+
+@media (max-width: 767px) {
+    .deck-stage { aspect-ratio: 4 / 5; }
+    .portfolio.deck-mode .project-card-header { padding: 10px; }
+    .deck-back { padding: 22px 18px 18px; }
+    .deck-plus { top: 20px; right: 20px; }
+}

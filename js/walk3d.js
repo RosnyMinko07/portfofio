@@ -238,6 +238,8 @@
             };
             covers.forEach(function (src) { if (src) getTex(src, function () {}); });
             var currentCard = function () {
+                // Paquet de cartes : l'écran montre la carte du dessus
+                if (window.projectDeck) return Math.max(0, window.projectDeck.current());
                 var mid = innerHeight / 2, best = -1, bd = Infinity;
                 cards.forEach(function (c, k) {
                     if (!covers[k] || c.offsetParent === null) return;
