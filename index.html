@@ -48,12 +48,14 @@
     <link rel="stylesheet" href="css/skins/color-3.css" class="alternate-style" title="color-3" disabled>
     <link rel="stylesheet" href="css/skins/color-4.css" class="alternate-style" title="color-4" disabled>
     <link rel="stylesheet" href="css/style-switcher.css">
-    <!-- Promenade 3D : seulement sur ordinateur (grand écran, souris, animations autorisées) -->
+    <!-- Promenade 3D : ordinateur, tablette et mobile (sauf si « réduire les animations » est activé) -->
     <script>
     (function () {
-        var ok = window.innerWidth >= 1024 && matchMedia('(pointer: fine)').matches &&
-                 !matchMedia('(prefers-reduced-motion: reduce)').matches && !!window.WebGLRenderingContext;
-        if (ok) document.documentElement.classList.add('walk');
+        var ok = !matchMedia('(prefers-reduced-motion: reduce)').matches && !!window.WebGLRenderingContext;
+        if (!ok) return;
+        var root = document.documentElement;
+        root.classList.add('walk');
+        if (window.innerWidth < 1024 || !matchMedia('(pointer: fine)').matches) root.classList.add('walk-touch');
     })();
     </script>
     <link rel="stylesheet" href="css/walk3d.css">

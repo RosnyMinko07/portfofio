@@ -9,6 +9,8 @@
 
     var root = document.documentElement;
     if (!root.classList.contains("walk")) return;
+    // Téléphone / tablette : même promenade, rendu un peu allégé
+    var TOUCH = root.classList.contains("walk-touch");
 
     var THREE_URL = "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";
     var s = document.createElement("script");
@@ -40,8 +42,8 @@
         canvas.id = "walk-canvas";
         canvas.setAttribute("aria-hidden", "true");
         document.body.prepend(canvas);
-        var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, powerPreference: "high-performance" });
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+        var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: !TOUCH, powerPreference: "high-performance" });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, TOUCH ? 1.25 : 1.5));
         renderer.setClearColor(0x12161f);
         renderer.outputEncoding = THREE.sRGBEncoding;
         var scene = new THREE.Scene();
@@ -99,7 +101,7 @@
         var grid = new THREE.GridHelper(400, 200, 0x2b3546, 0x1d2430);
         grid.position.set(0, 0, -LEN / 2); scene.add(grid);
         var stars = [];
-        for (i = 0; i < 1400; i++) stars.push(new THREE.Vector3((rnd() - 0.5) * 160, 6 + rnd() * 45, 20 - rnd() * (LEN + 60)));
+        for (i = 0; i < (TOUCH ? 800 : 1400); i++) stars.push(new THREE.Vector3((rnd() - 0.5) * 160, 6 + rnd() * 45, 20 - rnd() * (LEN + 60)));
         scene.add(points(stars, new THREE.PointsMaterial({ size: 0.22, map: tex, transparent: true, depthWrite: false, color: 0x94a3b8, fog: false })));
 
         // Bordures lumineuses du chemin et lampadaires
@@ -353,8 +355,14 @@
             var p0 = path.getPointAt(0);
             camera.position.copy(p0); camera.lookAt(path.getPointAt(0.008));
             camera.updateMatrixWorld();
-            var r = portrait ? portrait.getBoundingClientRect() : { left: innerWidth * 0.7, width: 320, top: innerHeight * 0.3 - scrollY, height: 400 };
-            var top = r.top + scrollY;
+            var r = portrait ? portrait.getBoundingClientRect() : null;
+            var top = r ? r.top + scrollY : 0;
+            // Sur mobile la photo est sous le texte, hors du premier écran :
+            // le globe se place alors en haut, derrière le titre
+            if (!r || top + r.height * 0.3 > innerHeight) {
+                r = { left: innerWidth * 0.2, width: innerWidth * 0.6, height: innerWidth * 0.6 / 0.62 };
+                top = innerHeight * 0.32 - r.height * 0.28;
+            }
             // Centré sur le visage (haut de la photo), comme un halo
             var ndc = new THREE.Vector3(((r.left + r.width * 0.53) / innerWidth) * 2 - 1, -((top + r.height * 0.28) / innerHeight) * 2 + 1, 0.5);
             var dir = ndc.unproject(camera).sub(camera.position).normalize();
@@ -416,7 +424,10 @@
         hint.className = "walk-hint";
         hint.innerHTML = '<span class="mouse"></span><span class="txt"></span>';
         document.body.appendChild(hint);
-        function hintText() { hint.querySelector(".txt").textContent = window.currentLang === "en" ? "Scroll to walk" : "Fais défiler pour avancer"; }
+        function hintText() {
+            var en = window.currentLang === "en";
+            hint.querySelector(".txt").textContent = TOUCH ? (en ? "Swipe to walk" : "Glisse pour avancer") : (en ? "Scroll to walk" : "Fais défiler pour avancer");
+        }
         hintText();
         if (langBtn) langBtn.addEventListener("click", function () { setTimeout(hintText, 0); });
 
@@ -432,11 +443,6 @@
         if (window.ResizeObserver) new ResizeObserver(relayout).observe(document.body);
         addEventListener("load", relayout);
         if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
-
-        // Passer en dessous de 1024 px : on revient à la page classique
-        addEventListener("resize", function () {
-            if (innerWidth < 1024) location.reload();
-        });
 
         layout();
         cam.u = uFromScroll(scrollY);
