@@ -347,12 +347,13 @@
             camera.updateMatrixWorld();
             var r = portrait ? portrait.getBoundingClientRect() : { left: innerWidth * 0.7, width: 320, top: innerHeight * 0.3 - scrollY, height: 400 };
             var top = r.top + scrollY;
-            var ndc = new THREE.Vector3(((r.left + r.width / 2) / innerWidth) * 2 - 1, -((top + r.height / 2) / innerHeight) * 2 + 1, 0.5);
+            // Centré sur le visage (haut de la photo), comme un halo
+            var ndc = new THREE.Vector3(((r.left + r.width * 0.58) / innerWidth) * 2 - 1, -((top + r.height * 0.36) / innerHeight) * 2 + 1, 0.5);
             var dir = ndc.unproject(camera).sub(camera.position).normalize();
             var D = 8;
             globe.position.copy(camera.position).addScaledVector(dir, D);
             var hWorld = 2 * Math.tan(camera.fov * Math.PI / 360) * D;
-            var px = Math.max(r.width, r.height * 0.8);
+            var px = Math.min(r.width, r.height) * 0.62;
             globe.scale.setScalar((px * 0.62 * hWorld / innerHeight) / GR);
         }
 
