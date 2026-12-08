@@ -1,0 +1,166 @@
+/* =====================================================================
+   Promenade 3D (ordinateur) — actif seulement quand <html> a la classe .walk
+   (posée dans <head> si grand écran + souris + animations autorisées).
+   ===================================================================== */
+
+html.walk {
+    background: #12161f;
+}
+
+/* Le monde 3D remplace le fond soie */
+html.walk body {
+    background: transparent !important;
+}
+
+#walk-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+    display: block;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 1.2s ease;
+}
+
+html.walk-ready #walk-canvas {
+    opacity: 1;
+}
+
+html.walk .main-container,
+html.walk .site-footer {
+    position: relative;
+    z-index: 1;
+}
+
+/* Un bout de chemin à parcourir entre chaque section */
+html.walk .section:not(.home) {
+    margin-top: 60vh;
+}
+
+/* Les sections deviennent des panneaux de verre posés au bord du chemin */
+html.walk .section:not(.home) > .container {
+    background: rgba(16, 20, 28, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 28px;
+    box-shadow: 0 40px 90px -40px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    padding-left: 30px;
+    padding-right: 30px;
+}
+
+html.walk .home .home-img img {
+    position: relative;
+    z-index: 1;
+}
+
+/* ---------- Étapes (à gauche) ---------- */
+.walk-trail {
+    position: fixed;
+    left: 22px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.walk-trail a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 24px;
+    font-size: 13px;
+    color: #94a3b8;
+    text-decoration: none;
+}
+
+.walk-trail a i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1.5px solid #94a3b8;
+    flex: none;
+    transition: background 0.25s, border-color 0.25s, box-shadow 0.25s;
+}
+
+.walk-trail a span {
+    opacity: 0;
+    transform: translateX(-6px);
+    transition: opacity 0.25s, transform 0.25s;
+    background: rgba(13, 18, 26, 0.85);
+    padding: 2px 10px;
+    border-radius: 12px;
+    white-space: nowrap;
+}
+
+.walk-trail a:hover span,
+.walk-trail a:focus-visible span,
+.walk-trail a.on span {
+    opacity: 1;
+    transform: none;
+}
+
+.walk-trail a.on {
+    color: #fff;
+}
+
+.walk-trail a.on i {
+    background: #8fb8ff;
+    border-color: #8fb8ff;
+    box-shadow: 0 0 12px #8fb8ff;
+}
+
+.walk-trail a:focus-visible {
+    outline: 2px solid #8fb8ff;
+    outline-offset: 4px;
+    border-radius: 6px;
+}
+
+/* ---------- « Fais défiler pour avancer » ---------- */
+.walk-hint {
+    position: fixed;
+    left: 50%;
+    bottom: 26px;
+    transform: translateX(-50%);
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: #94a3b8;
+    pointer-events: none;
+    transition: opacity 0.4s;
+}
+
+.walk-hint .mouse {
+    width: 20px;
+    height: 32px;
+    border: 1.5px solid #94a3b8;
+    border-radius: 12px;
+    position: relative;
+}
+
+.walk-hint .mouse::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 6px;
+    width: 3px;
+    height: 7px;
+    margin-left: -1.5px;
+    border-radius: 2px;
+    background: #fff;
+    animation: walkWheel 1.6s infinite;
+}
+
+@keyframes walkWheel {
+    0% { opacity: 1; transform: none; }
+    100% { opacity: 0; transform: translateY(10px); }
+}
+
+/* Lisibilité du texte d'accueil posé directement sur le décor */
+html.walk .home .home-info {
+    text-shadow: 0 2px 14px rgba(10, 13, 20, 0.95), 0 0 2px rgba(10, 13, 20, 0.9);
+}
