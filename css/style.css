@@ -3349,3 +3349,27 @@ h3.my-profession {
         max-height: 280px !important;
     }
 }
+
+/* Carrousel de captures d'application mobile (écrans en hauteur) :
+   on les affiche plus grands pour que le texte reste lisible */
+.proj-carousel.phone:not(.closed) {
+    max-height: 780px;
+}
+
+.proj-carousel.phone .carousel-slide img {
+    max-height: min(640px, 72vh);
+    border: 1px solid var(--bg-black-50);
+    border-radius: 22px;
+}
+
+@media (max-width: 767px) {
+    .proj-carousel.phone:not(.closed) {
+        max-height: 600px !important;
+    }
+
+    .proj-carousel.phone .carousel-slide img {
+        max-height: 520px !important;
+        width: auto !important;
+        max-width: 100% !important;
+    }
+}
