@@ -324,10 +324,12 @@ html.lenis {
     margin-top: 9%;
 }
 
-.portfolio.deck-mode .project-card {
-    position: absolute;
+.deck-stage > .deck-card {
+    position: absolute !important;
     inset: 0;
-    margin: 0;
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
     padding: 0;
     display: flex;
     flex-direction: column;
@@ -339,11 +341,97 @@ html.lenis {
     touch-action: pan-y;
     user-select: none;
     will-change: transform;
-    transition: none;
+    transition: none !important;
+    animation: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
 }
 
-.portfolio.deck-mode .project-card.is-filtered {
+.deck-stage > .deck-card:hover {
+    transform: none;
+}
+
+.deck-stage > .deck-card.is-filtered {
     display: none;
+}
+
+/* le parent qui était une grille devient un simple bloc */
+.has-deck {
+    display: block !important;
+}
+
+/* ---------- paquets « à lire » : services, processus, compétences ---------- */
+.deck-compact {
+    max-width: 560px;
+}
+
+.deck-compact .deck-stage {
+    aspect-ratio: auto;
+    margin-top: 7%;
+    min-height: 180px;
+}
+
+/* services */
+.deck-services .service-item-inner {
+    flex: 1;
+    height: auto !important;
+    padding: 34px 32px 30px !important;
+    text-align: left !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+
+.deck-services .service-item-inner .icon {
+    width: 56px !important;
+    height: 56px !important;
+    margin: 0 0 22px !important;
+}
+
+.deck-services .service-item-inner .icon .fa {
+    font-size: 24px !important;
+}
+
+.deck-services .service-item-inner h4 {
+    font-size: clamp(19px, 2.4vw, 24px) !important;
+    margin-bottom: 10px !important;
+}
+
+.deck-services .service-item-inner p {
+    font-size: 15px !important;
+    line-height: 1.65 !important;
+}
+
+/* processus */
+.deck-process .process-card {
+    padding: 30px 30px 26px !important;
+}
+
+.deck-process .process-card::before {
+    display: none;
+}
+
+.deck-process .process-step-num {
+    font-size: 44px;
+}
+
+/* compétences */
+.deck-skills .skill-pillar-card {
+    padding: 30px 28px 26px !important;
+}
+
+.deck-skills .skill-pillar-card.is-lit {
+    box-shadow: 0 30px 70px -30px rgba(0, 0, 0, 0.85), 0 0 0 1px var(--skin-color, #fff) !important;
+}
+
+@media (max-width: 767px) {
+    .deck-services .service-item-inner,
+    .deck-process .process-card,
+    .deck-skills .skill-pillar-card {
+        padding: 24px 20px 20px !important;
+    }
 }
 
 .portfolio.deck-mode .project-card-header {
@@ -585,155 +673,6 @@ html.lenis {
 }
 
 /* =====================================================================
-   Services et processus : bandes horizontales (glisser / flèches)
-   ===================================================================== */
-.rail-wrap {
-    position: relative;
-    width: 100%;
-    padding: 0 15px;
-}
-
-.h-rail {
-    display: flex !important;
-    flex-wrap: nowrap !important;
-    gap: 16px;
-    margin: 0 !important;
-    padding: 12px 2px 6px;
-    overflow-x: auto;
-    overflow-y: hidden;
-    scroll-snap-type: x mandatory;
-    scroll-padding-left: 2px;
-    overscroll-behavior-x: contain;
-    scrollbar-width: none;
-    -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 60px), transparent);
-    mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 60px), transparent);
-}
-
-.h-rail::-webkit-scrollbar { display: none; }
-
-.h-rail.at-end {
-    -webkit-mask-image: none;
-    mask-image: none;
-}
-
-.h-rail.is-dragging {
-    scroll-snap-type: none;
-    cursor: grabbing;
-    user-select: none;
-}
-
-.h-rail.is-dragging * { pointer-events: none; }
-
-.h-rail > * {
-    scroll-snap-align: start;
-    flex: 0 0 auto !important;
-    max-width: none !important;
-    margin: 0 !important;
-}
-
-/* cartes de services, plus compactes */
-.service .h-rail > .service-item {
-    width: clamp(230px, 30%, 280px);
-    padding: 0;
-}
-
-.service .h-rail .service-item-inner {
-    text-align: left;
-    padding: 24px 22px;
-    border-radius: 24px;
-}
-
-.service .h-rail .service-item-inner .icon {
-    width: 48px;
-    height: 48px;
-    margin: 0 0 18px;
-}
-
-.service .h-rail .service-item-inner .icon .fa {
-    font-size: 22px;
-}
-
-.service .h-rail .service-item-inner h4 {
-    font-size: 16px;
-    margin-bottom: 8px;
-}
-
-.service .h-rail .service-item-inner p {
-    font-size: 14px;
-    line-height: 1.6;
-}
-
-.service .h-rail .service-item-inner:hover {
-    transform: translateY(-6px);
-}
-
-/* étapes du processus */
-.process-section .h-rail {
-    margin-bottom: 0 !important;
-}
-
-.process-section .h-rail > .process-card {
-    width: clamp(250px, 34%, 300px);
-}
-
-.process-section .h-rail > .process-card:hover {
-    transform: translateY(-6px);
-}
-
-/* flèches + barre de progression */
-.rail-controls {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    margin-top: 18px;
-}
-
-.rail-progress {
-    position: relative;
-    flex: 1;
-    height: 2px;
-    border-radius: 2px;
-    background: rgba(255, 255, 255, 0.1);
-    overflow: hidden;
-}
-
-.rail-progress span {
-    position: absolute;
-    inset: 0;
-    background: var(--skin-color, #fff);
-    transform: scaleX(0);
-    transform-origin: left center;
-    transition: transform 0.25s linear;
-}
-
-.rail-arrows {
-    display: flex;
-    gap: 8px;
-}
-
-.rail-arrows .deck-arrow {
-    width: 42px;
-    height: 42px;
-    font-size: 14px;
-}
-
-.rail-arrows .deck-arrow:disabled {
-    opacity: 0.3;
-    pointer-events: none;
-}
-
-.process-section .rail-wrap {
-    margin-bottom: 36px;
-}
-
-@media (max-width: 767px) {
-    .service .h-rail > .service-item,
-    .process-section .h-rail > .process-card {
-        width: 78%;
-    }
-}
-
-/* =====================================================================
    Header : se cache quand on descend, revient quand on remonte
    ===================================================================== */
 .site-header {
@@ -754,4 +693,20 @@ html.header-hidden .style-switcher:not(.open) {
     transform: translate(100%, -90px);
     opacity: 0;
     pointer-events: none;
+}
+
+/* Compétences : orbite et paquet côte à côte sur grand écran */
+@media (min-width: 1024px) {
+    #skills > .container {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-items: center;
+        column-gap: 10px;
+    }
+    #skills > .container > .row {
+        grid-column: 1 / -1;
+    }
+    #skills .deck-skills {
+        margin-top: 0;
+    }
 }

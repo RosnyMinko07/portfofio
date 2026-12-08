@@ -49,7 +49,6 @@
         setupRolls();
         liftModals();
         setupHeader(lenis);
-        setupRails();
         if (HAS_GSAP) setupDeck();
         if (HAS_GSAP && !REDUCED) {
             setupGrain();
@@ -280,13 +279,13 @@
         var cards = [
             ".about-text", ".info-item", ".personal-info .buttons",
             ".service-item", ".process-header-box > *", ".process-card",
-            ".skill-pillar-card", ".portfolio-filters", window.projectDeck ? ".deck-controls" : ".project-card",
+            ".skill-pillar-card", ".portfolio-filters", ".deck-controls", ".project-card",
             ".cert-card", ".contact-title", ".contact-sub-title", ".contact-info-item",
             ".contact-form .row > *", ".process-cta-action"
         ].join(",");
         var els = Array.prototype.filter.call(document.querySelectorAll(cards), function (el) {
             // pas de double animation sur un élément dont un parent est déjà animé
-            return !el.parentElement.closest(cards);
+            return !el.closest(".deck-stage") && !el.parentElement.closest(cards);
         });
         els.forEach(function (el) { el.classList.remove("reveal"); });
         gsap.set(els, { y: 40, autoAlpha: 0 });
@@ -382,107 +381,14 @@
     }
 
     /* ------------------------------------------------------------------
-       Services et processus : bandes horizontales
-       Défilement natif (doigt, pavé tactile), glisser à la souris,
-       flèches et barre de progression.
+       Paquet de cartes réutilisable (projets, services, processus,
+       compétences). On glisse la carte du dessus (ou flèches / clavier)
+       pour passer à la suivante. Option « flip » : un clic retourne la
+       carte pour montrer son dos (.deck-back).
        ------------------------------------------------------------------ */
-    function setupRails() {
-        var rails = [
-            document.querySelector("#services .service-item") ? document.querySelector("#services .service-item").parentElement : null,
-            document.querySelector("#process .process-grid")
-        ];
-        rails.forEach(function (rail) {
-            if (!rail) return;
-            var en = function () { return window.currentLang === "en"; };
-            var wrap = document.createElement("div");
-            wrap.className = "rail-wrap";
-            rail.parentNode.insertBefore(wrap, rail);
-            wrap.appendChild(rail);
-            rail.classList.add("h-rail");
-            rail.setAttribute("tabindex", "0");
-            wrap.insertAdjacentHTML("beforeend",
-                '<div class="rail-controls"><div class="rail-progress"><span></span></div>' +
-                '<div class="rail-arrows">' +
-                '<button type="button" class="deck-arrow rail-prev" aria-label="Précédent"><i class="fas fa-arrow-left"></i></button>' +
-                '<button type="button" class="deck-arrow rail-next" aria-label="Suivant"><i class="fas fa-arrow-right"></i></button>' +
-                '</div></div>');
-            var bar = wrap.querySelector(".rail-progress span");
-            var prevBtn = wrap.querySelector(".rail-prev");
-            var nextBtn = wrap.querySelector(".rail-next");
-
-            var update = function () {
-                var max = rail.scrollWidth - rail.clientWidth;
-                var p = max > 0 ? rail.scrollLeft / max : 1;
-                // la barre montre la part déjà vue
-                var seen = max > 0 ? (rail.scrollLeft + rail.clientWidth) / rail.scrollWidth : 1;
-                bar.style.transform = "scaleX(" + Math.min(1, seen) + ")";
-                prevBtn.disabled = rail.scrollLeft <= 2;
-                nextBtn.disabled = p >= 0.995;
-                rail.classList.toggle("at-end", p >= 0.995);
-                prevBtn.setAttribute("aria-label", en() ? "Previous" : "Précédent");
-                nextBtn.setAttribute("aria-label", en() ? "Next" : "Suivant");
-            };
-            var step = function () {
-                var first = rail.firstElementChild;
-                var gap = parseFloat(getComputedStyle(rail).columnGap) || 16;
-                return first ? first.getBoundingClientRect().width + gap : rail.clientWidth * 0.8;
-            };
-            prevBtn.addEventListener("click", function () { rail.scrollBy({ left: -step(), behavior: REDUCED ? "auto" : "smooth" }); });
-            nextBtn.addEventListener("click", function () { rail.scrollBy({ left: step(), behavior: REDUCED ? "auto" : "smooth" }); });
-            rail.addEventListener("scroll", update, { passive: true });
-            window.addEventListener("resize", update);
-            rail.addEventListener("keydown", function (e) {
-                if (e.key === "ArrowRight") { e.preventDefault(); nextBtn.click(); }
-                else if (e.key === "ArrowLeft") { e.preventDefault(); prevBtn.click(); }
-            });
-
-            // glisser à la souris
-            var drag = null;
-            rail.addEventListener("pointerdown", function (e) {
-                if (e.pointerType !== "mouse" || e.button > 0) return;
-                drag = { x: e.clientX, left: rail.scrollLeft, moved: false, id: e.pointerId };
-            });
-            window.addEventListener("pointermove", function (e) {
-                if (!drag || e.pointerId !== drag.id) return;
-                var dx = e.clientX - drag.x;
-                if (!drag.moved) {
-                    if (Math.abs(dx) < 5) return;
-                    drag.moved = true;
-                    rail.classList.add("is-dragging");
-                }
-                rail.scrollLeft = drag.left - dx;
-            });
-            var end = function () {
-                if (!drag) return;
-                var moved = drag.moved;
-                drag = null;
-                if (!moved) return;
-                // on laisse l'aimantation ramener la carte la plus proche
-                var left = rail.scrollLeft;
-                rail.classList.remove("is-dragging");
-                rail.scrollLeft = left;
-            };
-            window.addEventListener("pointerup", end);
-            window.addEventListener("pointercancel", end);
-
-            var langBtn = document.getElementById("lang-toggle-btn");
-            if (langBtn) langBtn.addEventListener("click", function () { setTimeout(update, 0); });
-            update();
-            window.addEventListener("load", update);
-        });
-    }
-
-    /* ------------------------------------------------------------------
-       Projets : paquet de cartes
-       On glisse la carte du dessus (ou flèches / clavier) pour passer à la
-       suivante, on clique dessus pour la retourner et lire les détails.
-       ------------------------------------------------------------------ */
-    function setupDeck() {
-        var section = document.getElementById("portfolio");
-        if (!section) return;
-        var cards = Array.prototype.slice.call(section.querySelectorAll(".project-card"));
-        if (cards.length < 2) return;
-
+    function createDeck(opts) {
+        var cards = opts.cards;
+        if (!cards || cards.length < 2) return null;
         var D = REDUCED ? 0.01 : 1; // multiplicateur de durée
         var STACK = [
             { scale: 1, rotation: 0, yPercent: 0, shade: 0 },
@@ -490,64 +396,60 @@
             { scale: 0.9, rotation: 2.5, yPercent: -8, shade: 0.4 }
         ];
         var HIDDEN = { scale: 0.85, rotation: 0, yPercent: -8, shade: 0.4 };
-        var lang = function () { return window.currentLang === "en"; };
+        var en = function () { return window.currentLang === "en"; };
 
         // ----- construction -----
         var wrap = document.createElement("div");
-        wrap.className = "deck-wrap";
+        wrap.className = "deck-wrap" + (opts.className ? " " + opts.className : "");
         wrap.tabIndex = 0;
         wrap.setAttribute("role", "region");
         wrap.setAttribute("aria-roledescription", "carrousel");
-        wrap.setAttribute("aria-label", "Projets");
+        wrap.setAttribute("aria-label", opts.label || "Cartes");
         var stage = document.createElement("div");
         stage.className = "deck-stage";
         wrap.appendChild(stage);
         wrap.insertAdjacentHTML("beforeend",
             '<div class="deck-controls">' +
-            '<button type="button" class="deck-arrow deck-prev" aria-label="Projet précédent"><i class="fas fa-arrow-left"></i></button>' +
-            '<span class="deck-count" aria-live="polite">01 / 08</span>' +
-            '<button type="button" class="deck-arrow deck-next" aria-label="Projet suivant"><i class="fas fa-arrow-right"></i></button>' +
+            '<button type="button" class="deck-arrow deck-prev" aria-label="Précédent"><i class="fas fa-arrow-left"></i></button>' +
+            '<span class="deck-count" aria-live="polite">01 / 01</span>' +
+            '<button type="button" class="deck-arrow deck-next" aria-label="Suivant"><i class="fas fa-arrow-right"></i></button>' +
             '</div><p class="deck-hint"></p>');
-        cards[0].parentNode.insertBefore(wrap, cards[0]);
+        var parent = cards[0].parentNode;
+        parent.insertBefore(wrap, cards[0]);
+        parent.classList.add("has-deck");
 
         cards.forEach(function (card) {
             stage.appendChild(card);
             card.classList.remove("reveal");
-            var header = card.querySelector(".project-card-header");
-            var info = card.querySelector(".project-card-info");
-            var title = info.querySelector("h2");
-            header.dataset.cursor = "Détails";
-
-            var back = document.createElement("div");
-            back.className = "deck-back";
-            back.setAttribute("data-lenis-prevent", "");
-            back.setAttribute("aria-hidden", "true");
-            back.innerHTML = '<button type="button" class="deck-close" aria-label="Fermer"><i class="fas fa-times"></i></button>';
-            var t2 = title.cloneNode(true);
-            t2.className = "deck-in";
-            back.appendChild(t2);
-            Array.prototype.forEach.call(info.querySelectorAll(":scope > p:not(.project-meta)"), function (p) {
-                p.classList.add("deck-in"); back.appendChild(p);
-            });
-            var tags = document.createElement("div");
-            tags.className = "deck-tags deck-in";
-            Array.prototype.forEach.call(info.querySelectorAll(".project-tech-tag"), function (t) { tags.appendChild(t); });
-            back.appendChild(tags);
-            var btns = info.querySelector(".project-card-btns");
-            if (btns) { btns.classList.add("deck-in"); back.appendChild(btns); }
-            card.appendChild(back);
-
-            card.insertAdjacentHTML("beforeend", '<span class="deck-plus" aria-hidden="true"><i class="fas fa-plus"></i></span><div class="deck-shade"></div>');
-            gsap.set(back.querySelectorAll(".deck-in"), { autoAlpha: 0 });
+            card.classList.add("deck-card");
+            if (opts.cursor && !card.querySelector("[data-cursor]")) card.dataset.cursor = opts.cursor;
+            card.insertAdjacentHTML("beforeend", '<div class="deck-shade"></div>');
         });
-        section.classList.add("deck-mode");
 
         var count = wrap.querySelector(".deck-count");
         var hint = wrap.querySelector(".deck-hint");
+        var prevBtn = wrap.querySelector(".deck-prev");
+        var nextBtn = wrap.querySelector(".deck-next");
         var order = cards.slice(); // order[0] = carte du dessus
         var flipped = null, origin = { x: 50, y: 50 }, interacted = false, dealt = false, inView = false;
 
-        var shadeOf = function (c) { return c.querySelector(".deck-shade"); };
+        // Hauteur : celle de la plus haute carte (sauf si le CSS fixe un format)
+        var fit = function () {
+            if (!opts.autoHeight) return;
+            var max = 0;
+            cards.forEach(function (c) {
+                if (c.classList.contains("is-filtered")) return;
+                // carte posée en absolu : on la libère du bas pour lire sa vraie hauteur
+                c.style.bottom = "auto";
+                c.style.height = "auto";
+                max = Math.max(max, c.offsetHeight);
+                c.style.bottom = "";
+                c.style.height = "";
+            });
+            if (max) stage.style.height = Math.ceil(max) + "px";
+        };
+
+        var shadeOf = function (c) { return c.querySelector(":scope > .deck-shade"); };
         var stateAt = function (i) { return i < STACK.length ? STACK[i] : HIDDEN; };
         var place = function (card, i, dur) {
             var s = stateAt(i);
@@ -564,21 +466,25 @@
             var n = order.length, k = n ? cards.filter(function (c) { return order.indexOf(c) >= 0; }).indexOf(order[0]) + 1 : 0;
             var pad = function (v) { return (v < 10 ? "0" : "") + v; };
             count.textContent = pad(k) + " / " + pad(n);
-            hint.textContent = lang() ? "Swipe the card · click for details" : "Glisse la carte · clique pour les détails";
+            hint.textContent = en() ? opts.hint[1] : opts.hint[0];
+            prevBtn.setAttribute("aria-label", en() ? "Previous" : "Précédent");
+            nextBtn.setAttribute("aria-label", en() ? "Next" : "Suivant");
             cards.forEach(function (c) {
                 var top = c === order[0];
                 c.setAttribute("aria-hidden", top ? "false" : "true");
                 c.inert = !top;
             });
+            if (opts.onChange) opts.onChange(order[0]);
         };
         var stopHint = function () { interacted = true; };
 
-        // ----- retourner -----
+        // ----- retourner (projets) -----
         var flip = function (card, at) {
-            if (flipped || !card) return;
+            if (!opts.flip || flipped || !card) return;
+            var back = card.querySelector(".deck-back");
+            if (!back) return;
             flipped = card;
             origin = at || { x: 50, y: 50 };
-            var back = card.querySelector(".deck-back");
             back.setAttribute("aria-hidden", "false");
             gsap.to(card, { x: 0, y: 0, rotation: 0, duration: 0.4 * D, ease: "power3.out", overwrite: "auto" });
             gsap.fromTo(back, { clipPath: "circle(0% at " + origin.x + "% " + origin.y + "%)" },
@@ -615,7 +521,7 @@
             var target = dir > 0 ? x + (innerWidth - r.left) + 80 : x - r.right - 80;
             gsap.set(card, { zIndex: order.length + 1 });
             gsap.to(card, {
-                x: target, y: velocity ? "+=" + velocity * 0.1 : -24,
+                x: target, y: velocity !== undefined ? "+=" + velocity * 0.1 : -24,
                 rotation: gsap.utils.clamp(-40, 40, target * 0.06),
                 duration: (velocity !== undefined ? 0.45 : 0.6) * D, ease: velocity !== undefined ? "power2.out" : "power3.inOut", overwrite: "auto",
                 onComplete: function () {
@@ -642,6 +548,15 @@
             layout(0.75, card);
             update();
             stopHint();
+        };
+        // amène une carte précise sur le dessus
+        var goTo = function (card) {
+            var i = order.indexOf(card);
+            if (i <= 0) return;
+            unflip(true);
+            order = order.slice(i).concat(order.slice(0, i));
+            layout(0.8);
+            update();
         };
 
         // ----- glisser la carte du dessus -----
@@ -692,21 +607,14 @@
         window.addEventListener("pointerup", endDrag);
         window.addEventListener("pointercancel", endDrag);
 
-        // ----- clics : retourner, fermer, galerie -----
+        // ----- clics -----
         stage.addEventListener("click", function (e) {
-            var card = e.target.closest(".project-card");
+            var card = e.target.closest(".deck-card");
             if (!card) return;
             if (moved) { e.preventDefault(); e.stopPropagation(); return; }
             if (e.target.closest(".deck-close")) { e.preventDefault(); unflip(false); wrap.focus({ preventScroll: true }); return; }
-            var imgBtn = e.target.closest(".btn-images");
-            if (imgBtn) {
-                // la galerie dépliable est remplacée par la galerie plein écran
-                e.preventDefault(); e.stopPropagation();
-                var car = card.querySelector(".proj-carousel");
-                if (car && window.openModalFromCarousel) window.openModalFromCarousel(car.id, 0);
-                return;
-            }
-            if (e.target.closest(".deck-back")) return;
+            if (opts.onClick && opts.onClick(e, card)) return;
+            if (!opts.flip || e.target.closest(".deck-back")) return;
             if (card !== order[0]) return;
             e.preventDefault(); e.stopPropagation();
             var r = card.getBoundingClientRect();
@@ -714,23 +622,24 @@
             flip(card, at);
         }, true);
 
-        wrap.querySelector(".deck-next").addEventListener("click", function () { next(-1); });
-        wrap.querySelector(".deck-prev").addEventListener("click", prev);
+        nextBtn.addEventListener("click", function () { next(-1); });
+        prevBtn.addEventListener("click", prev);
         wrap.addEventListener("keydown", function (e) {
             if (e.key === "ArrowRight") { e.preventDefault(); next(-1); }
             else if (e.key === "ArrowLeft") { e.preventDefault(); prev(); }
             else if (e.key === "Escape" && flipped) { unflip(false); wrap.focus({ preventScroll: true }); }
-            else if ((e.key === "Enter" || e.key === " ") && e.target === wrap) { e.preventDefault(); flip(order[0]); }
+            else if ((e.key === "Enter" || e.key === " ") && e.target === wrap && opts.flip) { e.preventDefault(); flip(order[0]); }
         });
 
-        // ----- filtres -----
-        var filter = function (f) {
+        // ----- filtres (projets) -----
+        var filter = function (test) {
             unflip(true);
             order = cards.filter(function (c) {
-                var ok = f === "all" || (c.getAttribute("data-category") || "").indexOf(f) >= 0;
+                var ok = test(c);
                 c.classList.toggle("is-filtered", !ok);
                 return ok;
             });
+            fit();
             order.forEach(function (c, i) {
                 gsap.set(c, { autoAlpha: 0, y: 60, rotation: [-10, 8, -5][i] || 0 });
                 place(c, i, 0.9);
@@ -739,6 +648,7 @@
         };
 
         // ----- entrée : les cartes sont distribuées par le bas -----
+        fit();
         layout(0);
         update();
         if (!REDUCED) {
@@ -772,16 +682,115 @@
             gsap.delayedCall(3, wiggle);
         }
 
-        // la langue change : on remet le texte d'aide à jour
+        // la langue change les textes (et donc la hauteur des cartes)
         var langBtn = document.getElementById("lang-toggle-btn");
-        if (langBtn) langBtn.addEventListener("click", function () { setTimeout(update, 0); });
+        if (langBtn) langBtn.addEventListener("click", function () { setTimeout(function () { fit(); update(); }, 0); });
+        if (opts.autoHeight) {
+            var rt;
+            window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(fit, 150); });
+            if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+            window.addEventListener("load", fit);
+        }
 
-        window.projectDeck = {
-            current: function () { return cards.indexOf(order[0]); },
+        return {
+            current: function () { return order[0]; },
             filter: filter,
             next: next,
-            prev: prev
+            prev: prev,
+            goTo: goTo
         };
+    }
+
+    // Projets : face = capture + titre ; dos = description, technos, boutons
+    function setupProjectDeck() {
+        var section = document.getElementById("portfolio");
+        if (!section) return;
+        var cards = Array.prototype.slice.call(section.querySelectorAll(".project-card"));
+        if (cards.length < 2) return;
+
+        cards.forEach(function (card) {
+            var header = card.querySelector(".project-card-header");
+            var info = card.querySelector(".project-card-info");
+            var title = info.querySelector("h2");
+            header.dataset.cursor = "Détails";
+
+            var back = document.createElement("div");
+            back.className = "deck-back";
+            back.setAttribute("data-lenis-prevent", "");
+            back.setAttribute("aria-hidden", "true");
+            back.innerHTML = '<button type="button" class="deck-close" aria-label="Fermer"><i class="fas fa-times"></i></button>';
+            var t2 = title.cloneNode(true);
+            t2.className = "deck-in";
+            back.appendChild(t2);
+            Array.prototype.forEach.call(info.querySelectorAll(":scope > p:not(.project-meta)"), function (p) {
+                p.classList.add("deck-in"); back.appendChild(p);
+            });
+            var tags = document.createElement("div");
+            tags.className = "deck-tags deck-in";
+            Array.prototype.forEach.call(info.querySelectorAll(".project-tech-tag"), function (t) { tags.appendChild(t); });
+            back.appendChild(tags);
+            var btns = info.querySelector(".project-card-btns");
+            if (btns) { btns.classList.add("deck-in"); back.appendChild(btns); }
+            card.appendChild(back);
+            card.insertAdjacentHTML("beforeend", '<span class="deck-plus" aria-hidden="true"><i class="fas fa-plus"></i></span>');
+            gsap.set(back.querySelectorAll(".deck-in"), { autoAlpha: 0 });
+        });
+
+        var deck = createDeck({
+            cards: cards,
+            label: "Projets",
+            className: "deck-projects",
+            flip: true,
+            hint: ["Glisse la carte · clique pour les détails", "Swipe the card · click for details"],
+            onClick: function (e, card) {
+                // la galerie dépliable est remplacée par la galerie plein écran
+                var imgBtn = e.target.closest(".btn-images");
+                if (!imgBtn) return false;
+                e.preventDefault(); e.stopPropagation();
+                var car = card.querySelector(".proj-carousel");
+                if (car && window.openModalFromCarousel) window.openModalFromCarousel(car.id, 0);
+                return true;
+            }
+        });
+        if (!deck) return;
+        section.classList.add("deck-mode");
+
+        window.projectDeck = {
+            current: function () { return cards.indexOf(deck.current()); },
+            filter: function (f) {
+                deck.filter(function (c) { return f === "all" || (c.getAttribute("data-category") || "").indexOf(f) >= 0; });
+            },
+            next: deck.next,
+            prev: deck.prev
+        };
+    }
+
+    // Services, processus, compétences : même paquet, cartes à lire directement
+    function setupSectionDecks() {
+        var hint = ["Glisse la carte ou utilise les flèches", "Swipe the card or use the arrows"];
+        var list = [
+            { sel: "#services .service-item", label: "Services", cls: "deck-services" },
+            { sel: "#process .process-card", label: "Processus", cls: "deck-process" },
+            { sel: "#skills .skill-pillar-card", label: "Compétences", cls: "deck-skills" }
+        ];
+        list.forEach(function (d) {
+            var cards = Array.prototype.slice.call(document.querySelectorAll(d.sel));
+            var deck = createDeck({ cards: cards, label: d.label, className: "deck-compact " + d.cls, hint: hint, cursor: "Glisser", autoHeight: true });
+            if (deck && d.cls === "deck-skills") {
+                window.skillsDeck = deck;
+                // une compétence survolée dans l'orbite fait passer sa carte au-dessus
+                new MutationObserver(function (list) {
+                    list.forEach(function (m) {
+                        if (m.target.classList.contains("is-lit")) deck.goTo(m.target);
+                    });
+                }).observe(cards[0].parentNode, { subtree: true, attributes: true, attributeFilter: ["class"] });
+            }
+        });
+    }
+
+    function setupDeck() {
+        setupProjectDeck();
+        setupSectionDecks();
     }
 
     /* ------------------------------------------------------------------
