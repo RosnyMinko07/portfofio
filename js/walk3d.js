@@ -27,7 +27,6 @@
 
     // Les sections qui forment les étapes, dans l'ordre de la page
     var STAGE_IDS = ["home", "about", "services", "process", "skills", "portfolio", "certifications", "contact"];
-    var PROJECT_IMAGES = ["images/tonti-cover.webp", "images/photel ya page accueil.webp", "images/aartflix accueil.webp", "images/dashboard1.webp"];
 
     function start() {
         var THREE = window.THREE;
@@ -206,38 +205,80 @@
             });
         }
 
-        // ---- Étape : Projets — écrans géants avec les captures ----
+        // ---- Étape : Projets — un écran qui montre le projet regardé ----
+        // Pendant la section Projets, un écran flotte dans la marge à droite du
+        // panneau et affiche la couverture de la carte projet au milieu de l'écran.
         if (N > 5) {
             var loader = new THREE.TextureLoader();
-            var pf = frameAt(U[5]);
-            PROJECT_IMAGES.forEach(function (src, k) {
-                // Écran à la taille réelle de la capture (pas de déformation)
-                var w = 3.4, m = new THREE.Group();
-                var screen = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ color: 0x1d2430 }));
-                var frame = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ color: 0x8fb8ff, transparent: true, opacity: 0.25 }));
-                frame.position.z = -0.01;
-                var pole = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 1, 6), new THREE.MeshBasicMaterial({ color: 0x3a4659 }));
-                m.add(frame, screen, pole);
-                // Le premier projet (le plus récent) est face au visiteur, au-dessus du chemin
-                var front = k === 0, Y = front ? 3.1 : 2.3;
-                if (front) pole.visible = false;
-                function size(h) {
-                    screen.scale.set(w, h, 1);
-                    frame.scale.set(w + 0.14, h + 0.14, 1);
-                    pole.scale.y = Y - h / 2;
-                    pole.position.y = -h / 2 - (Y - h / 2) / 2;
-                }
-                size(w * 10 / 16);
-                loader.load(encodeURI(src), function (map) {
-                    map.encoding = THREE.sRGBEncoding;
-                    screen.material.map = map; screen.material.color.set(0xffffff); screen.material.needsUpdate = true;
-                    size(w * map.image.height / map.image.width);
+            var panel = document.querySelector("#portfolio > .container") || stops[5];
+            var cards = [].slice.call(document.querySelectorAll("#portfolio .project-card"));
+            var covers = cards.map(function (c) { var im = c.querySelector(".project-cover img"); return im ? im.getAttribute("src") : null; });
+            var texCache = {};
+            var board = new THREE.Group();
+            var screenMat = new THREE.MeshBasicMaterial({ color: 0x1d2430, transparent: true, opacity: 0, depthTest: false });
+            var frameMat = new THREE.MeshBasicMaterial({ color: 0x8fb8ff, transparent: true, opacity: 0, depthTest: false });
+            var screen = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), screenMat);
+            var boardFrame = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), frameMat);
+            boardFrame.position.z = -0.01;
+            screen.renderOrder = 11; boardFrame.renderOrder = 10;
+            board.add(boardFrame, screen);
+            board.visible = false;
+            scene.add(board);
+            var aspect = 10 / 16;
+            var sizeBoard = function () { screen.scale.set(1, aspect, 1); boardFrame.scale.set(1.04, aspect + 0.04, 1); };
+            sizeBoard();
+
+            var shown = -1, wanted = 0, fade = 0, vis = 0, D = 7, ray = new THREE.Vector3(), fwd = new THREE.Vector3();
+            var getTex = function (src, cb) {
+                if (texCache[src]) { if (texCache[src].image) cb(texCache[src]); return; }
+                texCache[src] = loader.load(encodeURI(src), function (t) { t.encoding = THREE.sRGBEncoding; cb(t); });
+            };
+            covers.forEach(function (src) { if (src) getTex(src, function () {}); });
+            var currentCard = function () {
+                var mid = innerHeight / 2, best = -1, bd = Infinity;
+                cards.forEach(function (c, k) {
+                    if (!covers[k] || c.offsetParent === null) return;
+                    var r = c.getBoundingClientRect();
+                    if (r.bottom < 0 || r.top > innerHeight) return;
+                    var d = Math.abs((r.top + r.bottom) / 2 - mid);
+                    if (d < bd) { bd = d; best = k; }
                 });
-                var c = front ? at(5, 9, 0, Y) : at(5, 9 + k * 4.2, (k % 2 ? -1 : 1) * 4.4, Y);
-                m.position.copy(c);
-                m.lookAt(pf.p.x, Y, pf.p.z);
-                scene.add(m);
-                animated.push(function (t) { m.position.y = Y + Math.sin(t * 0.8 + k) * 0.06; });
+                if (best < 0) best = covers.findIndex(function (s, k) { return s && cards[k].offsetParent !== null; });
+                return Math.max(best, 0);
+            };
+            var showCover = function (k) {
+                getTex(covers[k], function (t) {
+                    if (wanted !== k) return;
+                    shown = k;
+                    screenMat.map = t; screenMat.color.set(0xffffff); screenMat.needsUpdate = true;
+                    aspect = t.image.height / t.image.width; sizeBoard();
+                });
+            };
+            animated.push(function (t, dt) {
+                var r = panel.getBoundingClientRect();
+                var marg = innerWidth - r.right;
+                var wpx = Math.min(marg - 64, 440);
+                if (wpx * aspect > innerHeight * 0.6) wpx = innerHeight * 0.6 / aspect;
+                var ok = r.top < innerHeight * 0.5 && r.bottom > innerHeight * 0.5 && wpx > 120;
+                vis = clamp(vis + (ok ? dt : -dt) * 4, 0, 1);
+                board.visible = vis > 0;
+                if (!board.visible) return;
+                // Écran posé dans la marge, à 7 m devant le visiteur
+                camera.updateMatrixWorld();
+                ray.set(((r.right + marg / 2) / innerWidth) * 2 - 1, -((innerHeight * 0.5 + Math.sin(t * 0.8) * 4) / innerHeight) * 2 + 1, 0.5)
+                    .unproject(camera).sub(camera.position).normalize();
+                camera.getWorldDirection(fwd);
+                board.position.copy(camera.position).addScaledVector(ray, D / ray.dot(fwd));
+                board.quaternion.copy(camera.quaternion);
+                board.scale.setScalar(wpx * 2 * Math.tan(camera.fov * Math.PI / 360) * D / innerHeight);
+                var k = currentCard();
+                if (k !== wanted) wanted = k;
+                if (wanted !== shown) {
+                    fade = Math.max(0, fade - dt * 5);
+                    if (fade === 0) showCover(wanted);
+                } else fade = Math.min(1, fade + dt * 4);
+                screenMat.opacity = fade * vis;
+                frameMat.opacity = 0.3 * vis;
             });
         }
 
@@ -352,7 +393,7 @@
             if (!running) return;
             var dt = Math.min((now - last) / 1000, 0.05); last = now; elapsed += dt;
             place(dt, true);
-            for (var k = 0; k < animated.length; k++) animated[k](elapsed);
+            for (var k = 0; k < animated.length; k++) animated[k](elapsed, dt);
             renderer.render(scene, camera);
             requestAnimationFrame(frame);
         }
