@@ -342,12 +342,13 @@ Tu peux répondre à presque toutes les questions dans ces limites.`
                       "🌟 Rosny est un développeur Full Stack expérimenté !";
         } else if (lowerMessage.includes('projet') || lowerMessage.includes('réalisation')) {
           aiResponse = "📁 **Projets réalisés par Rosny :**\n\n" +
-                      "1. Application de traduction des langues gabonaises\n" +
-                      "2. Système de facturation TECH INFO PLUS\n" +
-                      "3. Application de gestion des notes\n" +
-                      "4. Shopping App & Food App (e-commerce)\n" +
-                      "5. Site immobilier complet\n" +
-                      "6. Application Permis Virtuel\n\n" +
+                      "1. Tonti, application mobile de gestion de tontines (Flutter, Supabase)\n" +
+                      "2. Application de traduction des langues gabonaises\n" +
+                      "3. Système de facturation TECH INFO PLUS\n" +
+                      "4. Application de gestion des notes\n" +
+                      "5. Shopping App & Food App (e-commerce)\n" +
+                      "6. Site immobilier complet\n" +
+                      "7. Application Permis Virtuel\n\n" +
                       "💪 Un portfolio varié qui démontre son expertise !";
         } else if (lowerMessage.includes('prix') || lowerMessage.includes('tarif') || lowerMessage.includes('coût')) {
           aiResponse = "💰 **Tarifs & Services :**\n\n" +

@@ -31,7 +31,7 @@
         fr: ["Accueil", "À propos", "Services", "Processus", "Compétences", "Projets", "Certifications", "Contact"],
         en: ["Home", "About", "Services", "Process", "Skills", "Projects", "Certifications", "Contact"]
     };
-    var PROJECT_IMAGES = ["images/photel ya page accueil.webp", "images/aartflix accueil.webp", "images/dashboard1.webp"];
+    var PROJECT_IMAGES = ["images/tonti-cover.webp", "images/photel ya page accueil.webp", "images/aartflix accueil.webp", "images/dashboard1.webp"];
 
     function start() {
         var THREE = window.THREE;
@@ -222,7 +222,7 @@
                 m.add(frame, new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: map })));
                 var pole = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 1.6, 6), new THREE.MeshBasicMaterial({ color: 0x3a4659 }));
                 pole.position.y = -h / 2 - 0.8; m.add(pole);
-                var c = at(5, 6.5 + k * 4.5, (k % 2 ? -1 : 1) * (3.6 + (k % 2) * 0.4), 2.3);
+                var c = at(5, 6 + k * 3.8, (k % 2 ? -1 : 1) * (3.6 + (k % 2) * 0.4), 2.3);
                 m.position.copy(c);
                 m.lookAt(pf.p.x, 2.3, pf.p.z);
                 scene.add(m);
