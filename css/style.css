@@ -3486,3 +3486,101 @@ h3.my-profession {
         max-width: 100%;
     }
 }
+
+/* ==================== À PROPOS COMPACT ==================== */
+/* Texte à gauche, infos en petites cartes à droite, sur un seul écran */
+.about .about-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 36px;
+    align-items: start;
+}
+
+.about .about-content > .row {
+    margin: 0;
+    display: block;
+}
+
+.about .about-content .about-text,
+.about .about-content .personal-info {
+    flex: none;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+}
+
+.about .about-content .personal-info > .row {
+    margin: 0;
+}
+
+.about .about-content .personal-info > .row:first-child {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.about .about-content .personal-info .info-item {
+    flex: none;
+    max-width: none;
+    padding: 14px 16px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--bg-black-50);
+}
+
+.about .about-content .personal-info .info-item p {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 0;
+    border: 0;
+    font-size: 15px;
+}
+
+.about .about-content .personal-info .info-item p span {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.about .about-content .personal-info .info-item p span:first-child {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-black-700);
+}
+
+.about .about-content .personal-info .info-item p span:last-child {
+    font-weight: 600;
+    color: var(--text-black-900);
+}
+
+.about .about-content .personal-info .buttons {
+    margin-top: 18px;
+    padding: 0;
+}
+
+.about .about-content .personal-info .buttons .btn {
+    margin: 0;
+}
+
+@media (max-width: 900px) {
+    .about .about-content {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+}
+
+@media (max-width: 480px) {
+    .about .about-content .personal-info .info-item {
+        padding: 12px 13px;
+    }
+    .about .about-content .personal-info .info-item p {
+        font-size: 13.5px;
+    }
+    /* l'adresse e-mail prend toute la largeur */
+    .about .about-content .personal-info .info-item:nth-child(3) {
+        grid-column: 1 / -1;
+    }
+}

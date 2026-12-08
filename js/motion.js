@@ -43,7 +43,8 @@
                 else window.scrollTo(0, 0);
             };
             toTop();
-            window.addEventListener("load", toTop);
+            // seulement si l'intro est encore là : on ne ramène pas en haut quelqu'un qui défile déjà
+            window.addEventListener("load", function () { if (root.classList.contains("is-loading")) toTop(); });
         }
         setupRolls();
         setupRails();
@@ -275,7 +276,7 @@
 
         // Blocs et cartes : apparition en cascade par groupes visibles
         var cards = [
-            ".about-content > .row > *", ".timeline-item", ".info-item",
+            ".about-text", ".info-item", ".personal-info .buttons",
             ".service-item", ".process-header-box > *", ".process-card",
             ".skill-pillar-card", ".portfolio-filters", window.projectDeck ? ".deck-controls" : ".project-card",
             ".cert-card", ".contact-title", ".contact-sub-title", ".contact-info-item",

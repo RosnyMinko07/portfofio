@@ -35,31 +35,6 @@ const translations = {
         about_freelance_val: "Disponible",
         about_cv_btn: "Voir mon CV",
 
-        // Expériences (Timeline)
-        about_exp_title: "Expériences Professionnelles",
-        exp_date_1: "Jan. 2026 - Présent · Libreville",
-        exp_title_1: "Développeur Full-Stack Freelance — HÔTEL YA",
-        exp_text_1: "Conception d'une solution complète de gestion hôtelière : application mobile (Flutter), site web (React / Next.js) et logiciel desktop — réservations en ligne, facturation, suivi clients, gestion de stock, tableau de bord admin. Architecture API REST, base de données MySQL / PostgreSQL, authentification et déploiement.",
-
-        exp_date_2: "Avril 2026 - Présent · Libreville",
-        exp_title_2: "Développeur Backend Freelance — AARTFLIX",
-        exp_text_2: "Développement du backend, gestion de la base de données et administration de la plateforme de streaming.",
-
-        exp_date_3: "Août - Oct. 2025 · Port-Gentil",
-        exp_title_3: "Développeur Full-Stack — TECH INFO PLUS",
-        exp_text_3: "Conception et développement d'un système de facturation et de gestion de stock, de la modélisation des données à l'interface utilisateur. Optimisation des performances, diagnostic et correction d'anomalies (débogage, maintenance corrective).",
-
-        exp_date_4: "Juil. - Sept. 2024 · Libreville",
-        exp_title_4: "Développeur Full-Stack — INPTIC",
-        exp_text_4: "Développement d'une application multiplateforme de suivi et de gestion des notes (PHP, MySQL, Bootstrap) : conception de la base de données, authentification, gestion des notes, calcul automatique des moyennes.",
-
-        exp_date_5: "Jan. - Juin 2024 · Libreville",
-        exp_title_5: "Développeur Mobile & Web Freelance",
-        exp_text_5: "Applications web et mobiles sur mesure pour des clients locaux (gestion commerciale, suivi de commandes, interfaces admin) : analyse des besoins, prototypage, développement et livraison.",
-
-        exp_date_6: "Mars - Déc. 2023 · Libreville",
-        exp_title_6: "Développeur Mobile Freelance — SUIVI DE LIVRAISONS",
-        exp_text_6: "Application mobile Android OS (Flutter) pour le suivi de livraisons et la gestion de commandes d'un commerce local : création de commande, attribution livreur, suivi GPS temps réel, confirmation, historique et facturation. Backend API REST (Node.js / PHP), MySQL, notifications push.",
 
         // Services
         services_title: "Services",
@@ -239,31 +214,6 @@ const translations = {
         about_freelance_val: "Available",
         about_cv_btn: "View My CV",
 
-        // Expériences (Timeline)
-        about_exp_title: "Professional Experience",
-        exp_date_1: "Jan. 2026 - Present · Libreville",
-        exp_title_1: "Freelance Full-Stack Developer — HÔTEL YA",
-        exp_text_1: "Architecture and development of an end-to-end hotel management ERP: mobile app (Flutter), modern web platform (React / Next.js), and desktop client — online reservations, automated billing, customer relationship CRM, inventory tracking, and executive analytics dashboard. REST API architecture, MySQL / PostgreSQL databases, secure auth, and cloud hosting.",
-
-        exp_date_2: "April 2026 - Present · Libreville",
-        exp_title_2: "Freelance Backend Developer — AARTFLIX",
-        exp_text_2: "Backend engineering, database architecture, streaming pipeline optimization, and server administration for the video platform.",
-
-        exp_date_3: "Aug. - Oct. 2025 · Port-Gentil",
-        exp_title_3: "Full-Stack Developer — TECH INFO PLUS",
-        exp_text_3: "Design and full-cycle implementation of an invoicing and inventory management ERP for an IT SME in Port-Gentil. Data modeling, responsive UI, database performance tuning, bug diagnostic, and corrective maintenance.",
-
-        exp_date_4: "July - Sept. 2024 · Libreville",
-        exp_title_4: "Full-Stack Developer — INPTIC",
-        exp_text_4: "Development of a cross-platform academic evaluation system (PHP, MySQL, Bootstrap): relational database schema design, authentication, student grading workflow, and automated GPA calculations.",
-
-        exp_date_5: "Jan. - June 2024 · Libreville",
-        exp_title_5: "Freelance Mobile & Web Developer",
-        exp_text_5: "Custom web and mobile applications for local businesses (commercial sales management, order fulfillment, admin interfaces): requirements analysis, UI prototyping, development, and delivery.",
-
-        exp_date_6: "March - Dec. 2023 · Libreville",
-        exp_title_6: "Freelance Mobile Developer — DELIVERY TRACKER",
-        exp_text_6: "Android mobile application (Flutter) for delivery logistics and order dispatch for a local retailer: order generation, courier assignment, real-time GPS tracking, electronic proof of delivery, history, and billing. Node.js / PHP REST backend, MySQL, push notifications.",
 
         // Services
         services_title: "Services",
