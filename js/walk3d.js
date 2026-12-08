@@ -27,10 +27,6 @@
 
     // Les sections qui forment les étapes, dans l'ordre de la page
     var STAGE_IDS = ["home", "about", "services", "process", "skills", "portfolio", "certifications", "contact"];
-    var STAGE_LABELS = {
-        fr: ["Accueil", "À propos", "Services", "Processus", "Compétences", "Projets", "Certifications", "Contact"],
-        en: ["Home", "About", "Services", "Process", "Skills", "Projects", "Certifications", "Contact"]
-    };
     var PROJECT_IMAGES = ["images/tonti-cover.webp", "images/photel ya page accueil.webp", "images/aartflix accueil.webp", "images/dashboard1.webp"];
 
     function start() {
@@ -215,18 +211,33 @@
             var loader = new THREE.TextureLoader();
             var pf = frameAt(U[5]);
             PROJECT_IMAGES.forEach(function (src, k) {
-                var w = 3.4, h = w * 10 / 16, m = new THREE.Group();
-                var map = loader.load(encodeURI(src)); map.encoding = THREE.sRGBEncoding;
-                var frame = new THREE.Mesh(new THREE.PlaneGeometry(w + 0.14, h + 0.14), new THREE.MeshBasicMaterial({ color: 0x8fb8ff, transparent: true, opacity: 0.25 }));
+                // Écran à la taille réelle de la capture (pas de déformation)
+                var w = 3.4, m = new THREE.Group();
+                var screen = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ color: 0x1d2430 }));
+                var frame = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ color: 0x8fb8ff, transparent: true, opacity: 0.25 }));
                 frame.position.z = -0.01;
-                m.add(frame, new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: map })));
-                var pole = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 1.6, 6), new THREE.MeshBasicMaterial({ color: 0x3a4659 }));
-                pole.position.y = -h / 2 - 0.8; m.add(pole);
-                var c = at(5, 6 + k * 3.8, (k % 2 ? -1 : 1) * (3.6 + (k % 2) * 0.4), 2.3);
+                var pole = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 1, 6), new THREE.MeshBasicMaterial({ color: 0x3a4659 }));
+                m.add(frame, screen, pole);
+                // Le premier projet (le plus récent) est face au visiteur, au-dessus du chemin
+                var front = k === 0, Y = front ? 3.1 : 2.3;
+                if (front) pole.visible = false;
+                function size(h) {
+                    screen.scale.set(w, h, 1);
+                    frame.scale.set(w + 0.14, h + 0.14, 1);
+                    pole.scale.y = Y - h / 2;
+                    pole.position.y = -h / 2 - (Y - h / 2) / 2;
+                }
+                size(w * 10 / 16);
+                loader.load(encodeURI(src), function (map) {
+                    map.encoding = THREE.sRGBEncoding;
+                    screen.material.map = map; screen.material.color.set(0xffffff); screen.material.needsUpdate = true;
+                    size(w * map.image.height / map.image.width);
+                });
+                var c = front ? at(5, 9, 0, Y) : at(5, 9 + k * 4.2, (k % 2 ? -1 : 1) * 4.4, Y);
                 m.position.copy(c);
-                m.lookAt(pf.p.x, 2.3, pf.p.z);
+                m.lookAt(pf.p.x, Y, pf.p.z);
                 scene.add(m);
-                animated.push(function (t) { m.position.y = 2.3 + Math.sin(t * 0.8 + k) * 0.06; });
+                animated.push(function (t) { m.position.y = Y + Math.sin(t * 0.8 + k) * 0.06; });
             });
         }
 
@@ -349,33 +360,7 @@
         function pause() { running = false; }
         document.addEventListener("visibilitychange", function () { if (document.hidden) pause(); else play(); });
 
-        // ---------- Étapes à gauche de l'écran ----------
-        var nav = document.createElement("nav");
-        nav.className = "walk-trail";
-        nav.setAttribute("aria-label", "Étapes de la promenade");
-        stops.forEach(function (el, k) {
-            var a = document.createElement("a");
-            a.href = "#" + el.id;
-            a.innerHTML = "<i></i><span></span>";
-            a.addEventListener("click", function (e) {
-                e.preventDefault();
-                el.scrollIntoView({ behavior: "smooth" });
-            });
-            nav.appendChild(a);
-        });
-        document.body.appendChild(nav);
-        var trailLinks = [].slice.call(nav.querySelectorAll("a"));
-        function labels() {
-            var lang = (window.currentLang === "en") ? "en" : "fr";
-            trailLinks.forEach(function (a, k) {
-                var idx = STAGE_IDS.indexOf(stops[k].id);
-                a.querySelector("span").textContent = STAGE_LABELS[lang][idx];
-                a.setAttribute("aria-label", STAGE_LABELS[lang][idx]);
-            });
-        }
-        labels();
         var langBtn = document.getElementById("lang-toggle-btn");
-        if (langBtn) langBtn.addEventListener("click", function () { setTimeout(labels, 0); });
 
         var hint = document.createElement("div");
         hint.className = "walk-hint";
@@ -386,9 +371,6 @@
         if (langBtn) langBtn.addEventListener("click", function () { setTimeout(hintText, 0); });
 
         function onScroll() {
-            var idx = 0, y = scrollY + innerHeight * 0.8;
-            stops.forEach(function (el, k) { if (y >= el.getBoundingClientRect().top + scrollY) idx = k; });
-            trailLinks.forEach(function (a, k) { a.classList.toggle("on", k === idx); });
             hint.style.opacity = scrollY > 60 ? 0 : 1;
         }
         addEventListener("scroll", onScroll, { passive: true });

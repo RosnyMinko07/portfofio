@@ -342,7 +342,7 @@ Tu peux répondre à presque toutes les questions dans ces limites.`
                       "🌟 Rosny est un développeur Full Stack expérimenté !";
         } else if (lowerMessage.includes('projet') || lowerMessage.includes('réalisation')) {
           aiResponse = "📁 **Projets réalisés par Rosny :**\n\n" +
-                      "1. Tonti, application mobile de gestion de tontines (Flutter, Supabase)\n" +
+                      "1. Tonti, application mobile personnelle dédiée aux personnes qui font des tontines (Flutter, Supabase)\n" +
                       "2. Application de traduction des langues gabonaises\n" +
                       "3. Système de facturation TECH INFO PLUS\n" +
                       "4. Application de gestion des notes\n" +
