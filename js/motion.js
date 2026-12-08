@@ -47,6 +47,8 @@
             window.addEventListener("load", function () { if (root.classList.contains("is-loading")) toTop(); });
         }
         setupRolls();
+        liftModals();
+        setupHeader(lenis);
         setupRails();
         if (HAS_GSAP) setupDeck();
         if (HAS_GSAP && !REDUCED) {
@@ -321,6 +323,63 @@
         window.addEventListener("load", function () { ST.refresh(); });
     }
 
+
+    /* ------------------------------------------------------------------
+       Fenêtres plein écran (galerie, CV, certificats)
+       La promenade 3D met le contenu dans un calque à part : les fenêtres
+       placées dedans passaient sous le header. On les remonte dans <body>.
+       ------------------------------------------------------------------ */
+    function liftModals() {
+        ["carousel-modal", "cv-modal", "cert-modal"].forEach(function (id) {
+            var m = document.getElementById(id);
+            if (m && m.parentElement !== document.body) document.body.appendChild(m);
+        });
+    }
+
+    /* ------------------------------------------------------------------
+       Header : caché en descendant, visible en remontant ou en haut
+       ------------------------------------------------------------------ */
+    function setupHeader(lenis) {
+        var header = document.getElementById("site-header");
+        if (!header) return;
+        var menu = document.getElementById("nav-menu");
+        var last = window.scrollY, hidden = false, autoUntil = 0;
+
+        var set = function (h) {
+            if (menu && menu.classList.contains("open")) h = false;
+            if (h === hidden) return;
+            hidden = h;
+            header.classList.toggle("is-hidden", h);
+            root.classList.toggle("header-hidden", h);
+        };
+        var onScroll = function () {
+            var y = window.scrollY, dy = y - last;
+            last = y;
+            if (y < 80) return set(false);
+            // pendant un saut via le menu, le header reste caché pour laisser voir le titre
+            if (performance.now() < autoUntil) return set(true);
+            if (dy > 4) set(true);
+            else if (dy < -4) set(false);
+        };
+        if (lenis) lenis.on("scroll", onScroll);
+        else window.addEventListener("scroll", onScroll, { passive: true });
+
+        // les liens du menu / « Engagez moi » : on garde le header caché pendant le trajet
+        document.addEventListener("click", function (e) {
+            var a = e.target.closest && e.target.closest('a[href^="#"]');
+            if (!a || a.getAttribute("href").length < 2) return;
+            var target = document.querySelector(a.getAttribute("href"));
+            if (target && target.getBoundingClientRect().top > 100) autoUntil = performance.now() + 1800;
+            else if (target) autoUntil = 0;
+        }, true);
+
+        // souris tout en haut de l'écran : on le fait revenir
+        if (FINE) {
+            window.addEventListener("pointermove", function (e) {
+                if (hidden && e.clientY < 70) set(false);
+            }, { passive: true });
+        }
+    }
 
     /* ------------------------------------------------------------------
        Services et processus : bandes horizontales

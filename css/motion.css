@@ -732,3 +732,26 @@ html.lenis {
         width: 78%;
     }
 }
+
+/* =====================================================================
+   Header : se cache quand on descend, revient quand on remonte
+   ===================================================================== */
+.site-header {
+    transition: transform 0.6s var(--ease-out-expo), background 0.3s ease !important;
+    will-change: transform;
+}
+
+.site-header.is-hidden {
+    transform: translateY(-110%);
+}
+
+/* la roue des thèmes suit le header */
+.style-switcher {
+    transition: transform 0.6s var(--ease-out-expo), opacity 0.4s ease !important;
+}
+
+html.header-hidden .style-switcher:not(.open) {
+    transform: translate(100%, -90px);
+    opacity: 0;
+    pointer-events: none;
+}
