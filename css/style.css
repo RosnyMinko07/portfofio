@@ -3536,9 +3536,9 @@ h3.my-profession {
     }
 }
 
-/* ==================== ACCUEIL : PHOTO FONDUE DANS LE DÉCOR ==================== */
-/* Plus de cadre : la photo occupe le côté droit de l'accueil
-   et ses bords s'effacent dans le fond. */
+/* ==================== ACCUEIL : SILHOUETTE POSÉE SUR LE DÉCOR ==================== */
+/* Photo détourée (fond transparent) : plus de cadre, la silhouette se tient
+   directement dans le décor, le bas du buste s'efface dans le fond. */
 .home .home-img::before,
 .home .home-img::after {
     display: none;
@@ -3546,14 +3546,9 @@ h3.my-profession {
 
 .home .home-img img {
     border-radius: 0;
-    -webkit-mask-image:
-        linear-gradient(to right, transparent 0%, #000 32%, #000 82%, transparent 100%),
-        linear-gradient(to bottom, transparent 0%, #000 12%, #000 68%, transparent 100%);
-    -webkit-mask-composite: source-in;
-    mask-image:
-        linear-gradient(to right, transparent 0%, #000 32%, #000 82%, transparent 100%),
-        linear-gradient(to bottom, transparent 0%, #000 12%, #000 68%, transparent 100%);
-    mask-composite: intersect;
+    filter: drop-shadow(0 0 28px rgba(143, 184, 255, 0.16)) drop-shadow(0 20px 40px rgba(0, 0, 0, 0.45));
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%);
 }
 
 .home .home-img:hover img {
@@ -3566,6 +3561,10 @@ h3.my-profession {
         overflow: hidden;
     }
 
+    .home .row {
+        position: static;
+    }
+
     .home .home-info {
         position: relative;
         z-index: 2;
@@ -3573,10 +3572,10 @@ h3.my-profession {
 
     .home .home-img {
         position: absolute;
-        top: 0;
+        top: 9vh;
         bottom: 0;
-        right: 0;
-        width: min(48vw, 820px);
+        right: max(2vw, calc((100vw - 1100px) / 2 - 40px));
+        width: min(40vw, 620px);
         max-width: none;
         padding: 0;
         z-index: 1;
@@ -3587,24 +3586,15 @@ h3.my-profession {
         width: 100%;
         height: 100%;
         max-width: none;
-        object-fit: cover;
-        object-position: 55% 22%;
+        object-fit: contain;
+        object-position: 50% 100%;
     }
 }
 
 @media (max-width: 991px) {
     .home .home-img img {
-        width: min(100%, 420px);
+        width: min(100%, 400px);
         height: auto;
         max-width: 100%;
-        aspect-ratio: 4 / 5;
-        object-fit: cover;
-        object-position: 50% 20%;
-        -webkit-mask-image:
-            linear-gradient(to right, transparent 0%, #000 24%, #000 76%, transparent 100%),
-            linear-gradient(to bottom, transparent 0%, #000 22%, #000 68%, transparent 100%);
-        mask-image:
-            linear-gradient(to right, transparent 0%, #000 24%, #000 76%, transparent 100%),
-            linear-gradient(to bottom, transparent 0%, #000 22%, #000 68%, transparent 100%);
     }
 }

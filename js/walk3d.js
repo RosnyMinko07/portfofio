@@ -348,7 +348,7 @@
             var r = portrait ? portrait.getBoundingClientRect() : { left: innerWidth * 0.7, width: 320, top: innerHeight * 0.3 - scrollY, height: 400 };
             var top = r.top + scrollY;
             // Centré sur le visage (haut de la photo), comme un halo
-            var ndc = new THREE.Vector3(((r.left + r.width * 0.58) / innerWidth) * 2 - 1, -((top + r.height * 0.36) / innerHeight) * 2 + 1, 0.5);
+            var ndc = new THREE.Vector3(((r.left + r.width * 0.53) / innerWidth) * 2 - 1, -((top + r.height * 0.28) / innerHeight) * 2 + 1, 0.5);
             var dir = ndc.unproject(camera).sub(camera.position).normalize();
             var D = 8;
             globe.position.copy(camera.position).addScaledVector(dir, D);
