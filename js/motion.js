@@ -46,6 +46,7 @@
             window.addEventListener("load", toTop);
         }
         setupRolls();
+        setupRails();
         if (HAS_GSAP) setupDeck();
         if (HAS_GSAP && !REDUCED) {
             setupGrain();
@@ -319,6 +320,97 @@
         window.addEventListener("load", function () { ST.refresh(); });
     }
 
+
+    /* ------------------------------------------------------------------
+       Services et processus : bandes horizontales
+       Défilement natif (doigt, pavé tactile), glisser à la souris,
+       flèches et barre de progression.
+       ------------------------------------------------------------------ */
+    function setupRails() {
+        var rails = [
+            document.querySelector("#services .service-item") ? document.querySelector("#services .service-item").parentElement : null,
+            document.querySelector("#process .process-grid")
+        ];
+        rails.forEach(function (rail) {
+            if (!rail) return;
+            var en = function () { return window.currentLang === "en"; };
+            var wrap = document.createElement("div");
+            wrap.className = "rail-wrap";
+            rail.parentNode.insertBefore(wrap, rail);
+            wrap.appendChild(rail);
+            rail.classList.add("h-rail");
+            rail.setAttribute("tabindex", "0");
+            wrap.insertAdjacentHTML("beforeend",
+                '<div class="rail-controls"><div class="rail-progress"><span></span></div>' +
+                '<div class="rail-arrows">' +
+                '<button type="button" class="deck-arrow rail-prev" aria-label="Précédent"><i class="fas fa-arrow-left"></i></button>' +
+                '<button type="button" class="deck-arrow rail-next" aria-label="Suivant"><i class="fas fa-arrow-right"></i></button>' +
+                '</div></div>');
+            var bar = wrap.querySelector(".rail-progress span");
+            var prevBtn = wrap.querySelector(".rail-prev");
+            var nextBtn = wrap.querySelector(".rail-next");
+
+            var update = function () {
+                var max = rail.scrollWidth - rail.clientWidth;
+                var p = max > 0 ? rail.scrollLeft / max : 1;
+                // la barre montre la part déjà vue
+                var seen = max > 0 ? (rail.scrollLeft + rail.clientWidth) / rail.scrollWidth : 1;
+                bar.style.transform = "scaleX(" + Math.min(1, seen) + ")";
+                prevBtn.disabled = rail.scrollLeft <= 2;
+                nextBtn.disabled = p >= 0.995;
+                rail.classList.toggle("at-end", p >= 0.995);
+                prevBtn.setAttribute("aria-label", en() ? "Previous" : "Précédent");
+                nextBtn.setAttribute("aria-label", en() ? "Next" : "Suivant");
+            };
+            var step = function () {
+                var first = rail.firstElementChild;
+                var gap = parseFloat(getComputedStyle(rail).columnGap) || 16;
+                return first ? first.getBoundingClientRect().width + gap : rail.clientWidth * 0.8;
+            };
+            prevBtn.addEventListener("click", function () { rail.scrollBy({ left: -step(), behavior: REDUCED ? "auto" : "smooth" }); });
+            nextBtn.addEventListener("click", function () { rail.scrollBy({ left: step(), behavior: REDUCED ? "auto" : "smooth" }); });
+            rail.addEventListener("scroll", update, { passive: true });
+            window.addEventListener("resize", update);
+            rail.addEventListener("keydown", function (e) {
+                if (e.key === "ArrowRight") { e.preventDefault(); nextBtn.click(); }
+                else if (e.key === "ArrowLeft") { e.preventDefault(); prevBtn.click(); }
+            });
+
+            // glisser à la souris
+            var drag = null;
+            rail.addEventListener("pointerdown", function (e) {
+                if (e.pointerType !== "mouse" || e.button > 0) return;
+                drag = { x: e.clientX, left: rail.scrollLeft, moved: false, id: e.pointerId };
+            });
+            window.addEventListener("pointermove", function (e) {
+                if (!drag || e.pointerId !== drag.id) return;
+                var dx = e.clientX - drag.x;
+                if (!drag.moved) {
+                    if (Math.abs(dx) < 5) return;
+                    drag.moved = true;
+                    rail.classList.add("is-dragging");
+                }
+                rail.scrollLeft = drag.left - dx;
+            });
+            var end = function () {
+                if (!drag) return;
+                var moved = drag.moved;
+                drag = null;
+                if (!moved) return;
+                // on laisse l'aimantation ramener la carte la plus proche
+                var left = rail.scrollLeft;
+                rail.classList.remove("is-dragging");
+                rail.scrollLeft = left;
+            };
+            window.addEventListener("pointerup", end);
+            window.addEventListener("pointercancel", end);
+
+            var langBtn = document.getElementById("lang-toggle-btn");
+            if (langBtn) langBtn.addEventListener("click", function () { setTimeout(update, 0); });
+            update();
+            window.addEventListener("load", update);
+        });
+    }
 
     /* ------------------------------------------------------------------
        Projets : paquet de cartes

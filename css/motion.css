@@ -583,3 +583,152 @@ html.lenis {
     .deck-back { padding: 22px 18px 18px; }
     .deck-plus { top: 20px; right: 20px; }
 }
+
+/* =====================================================================
+   Services et processus : bandes horizontales (glisser / flèches)
+   ===================================================================== */
+.rail-wrap {
+    position: relative;
+    width: 100%;
+    padding: 0 15px;
+}
+
+.h-rail {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    gap: 16px;
+    margin: 0 !important;
+    padding: 12px 2px 6px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: 2px;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 60px), transparent);
+    mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 60px), transparent);
+}
+
+.h-rail::-webkit-scrollbar { display: none; }
+
+.h-rail.at-end {
+    -webkit-mask-image: none;
+    mask-image: none;
+}
+
+.h-rail.is-dragging {
+    scroll-snap-type: none;
+    cursor: grabbing;
+    user-select: none;
+}
+
+.h-rail.is-dragging * { pointer-events: none; }
+
+.h-rail > * {
+    scroll-snap-align: start;
+    flex: 0 0 auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+}
+
+/* cartes de services, plus compactes */
+.service .h-rail > .service-item {
+    width: clamp(230px, 30%, 280px);
+    padding: 0;
+}
+
+.service .h-rail .service-item-inner {
+    text-align: left;
+    padding: 24px 22px;
+    border-radius: 24px;
+}
+
+.service .h-rail .service-item-inner .icon {
+    width: 48px;
+    height: 48px;
+    margin: 0 0 18px;
+}
+
+.service .h-rail .service-item-inner .icon .fa {
+    font-size: 22px;
+}
+
+.service .h-rail .service-item-inner h4 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.service .h-rail .service-item-inner p {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.service .h-rail .service-item-inner:hover {
+    transform: translateY(-6px);
+}
+
+/* étapes du processus */
+.process-section .h-rail {
+    margin-bottom: 0 !important;
+}
+
+.process-section .h-rail > .process-card {
+    width: clamp(250px, 34%, 300px);
+}
+
+.process-section .h-rail > .process-card:hover {
+    transform: translateY(-6px);
+}
+
+/* flèches + barre de progression */
+.rail-controls {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 18px;
+}
+
+.rail-progress {
+    position: relative;
+    flex: 1;
+    height: 2px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+}
+
+.rail-progress span {
+    position: absolute;
+    inset: 0;
+    background: var(--skin-color, #fff);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.25s linear;
+}
+
+.rail-arrows {
+    display: flex;
+    gap: 8px;
+}
+
+.rail-arrows .deck-arrow {
+    width: 42px;
+    height: 42px;
+    font-size: 14px;
+}
+
+.rail-arrows .deck-arrow:disabled {
+    opacity: 0.3;
+    pointer-events: none;
+}
+
+.process-section .rail-wrap {
+    margin-bottom: 36px;
+}
+
+@media (max-width: 767px) {
+    .service .h-rail > .service-item,
+    .process-section .h-rail > .process-card {
+        width: 78%;
+    }
+}
