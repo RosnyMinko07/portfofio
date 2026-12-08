@@ -3373,3 +3373,165 @@ h3.my-profession {
         max-width: 100% !important;
     }
 }
+
+/* ==================== COMPÉTENCES : CONSTELLATION ==================== */
+.skills-orbit {
+    margin-bottom: 34px;
+}
+
+.orbit-stage {
+    position: relative;
+    max-width: 680px;
+    margin: 0 auto;
+    aspect-ratio: 2 / 1;
+    --node: clamp(36px, 7vw, 52px);
+}
+
+.orbit-rings {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.orbit-rings ellipse {
+    fill: none;
+    stroke: var(--skin-color);
+    stroke-opacity: 0.22;
+    stroke-width: 1;
+    stroke-dasharray: 2 6;
+}
+
+.orbit-core {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: calc(var(--node) * 1.25);
+    height: calc(var(--node) * 1.25);
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.25), transparent 60%), var(--skin-color);
+    box-shadow: 0 0 30px var(--skin-color), 0 0 80px rgba(var(--skin-color-rgb, 255, 255, 255), 0.35);
+    color: var(--skin-btn-text, #fff);
+    font-size: calc(var(--node) * 0.42);
+    z-index: 20;
+    animation: orbitCore 3.2s ease-in-out infinite;
+}
+
+@keyframes orbitCore {
+    0%, 100% { box-shadow: 0 0 24px var(--skin-color), 0 0 60px rgba(var(--skin-color-rgb, 255, 255, 255), 0.3); }
+    50% { box-shadow: 0 0 38px var(--skin-color), 0 0 100px rgba(var(--skin-color-rgb, 255, 255, 255), 0.45); }
+}
+
+.orbit-node {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: var(--node);
+    height: var(--node);
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid var(--bg-black-50);
+    background: var(--bg-black-100);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    will-change: transform;
+    transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.orbit-node i {
+    font-size: calc(var(--node) * 0.44);
+    pointer-events: none;
+}
+
+.orbit-node.on,
+.orbit-node:focus-visible {
+    border-color: var(--skin-color);
+    box-shadow: 0 0 0 3px rgba(var(--skin-color-rgb, 255, 255, 255), 0.25), 0 0 22px var(--skin-color);
+    outline: none;
+}
+
+.orbit-star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    border-radius: 50%;
+    background: var(--text-black-700);
+    opacity: 0.3;
+    animation: orbitTwinkle 4s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes orbitTwinkle {
+    0%, 100% { opacity: 0.15; }
+    50% { opacity: 0.7; }
+}
+
+.orbit-tip {
+    position: absolute;
+    z-index: 60;
+    transform: translate(-50%, -100%);
+    padding: 7px 13px;
+    border-radius: 12px;
+    background: var(--bg-black-100);
+    border: 1px solid var(--skin-color);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.orbit-tip.below {
+    transform: translate(-50%, 0);
+}
+
+.orbit-tip.on {
+    opacity: 1;
+}
+
+.orbit-tip strong {
+    display: block;
+    font-size: 13.5px;
+    color: var(--text-black-900);
+}
+
+.orbit-tip span {
+    display: block;
+    font-size: 11.5px;
+    color: var(--skin-color);
+}
+
+/* Le pilier et l'étiquette du logo survolé s'allument */
+.skill-pillar-card.is-lit {
+    border-color: var(--skin-color);
+    box-shadow: 0 0 0 1px var(--skin-color), 0 14px 32px rgba(0, 0, 0, 0.16);
+}
+
+.skill-tag.is-lit {
+    border-color: var(--skin-color);
+    background: rgba(var(--skin-color-rgb, 255, 255, 255), 0.12);
+    transform: translateY(-2px);
+}
+
+@media (max-width: 767px) {
+    .orbit-stage {
+        aspect-ratio: 1 / 0.9;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .orbit-core,
+    .orbit-star {
+        animation: none;
+    }
+}
