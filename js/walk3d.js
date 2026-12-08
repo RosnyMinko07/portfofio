@@ -206,8 +206,9 @@
         }
 
         // ---- Étape : Projets — un écran qui montre le projet regardé ----
-        // Pendant la section Projets, un écran flotte dans la marge à droite du
+        // Pendant la section Projets, un écran flotte dans la marge à côté du
         // panneau et affiche la couverture de la carte projet au milieu de l'écran.
+        // Il alterne de côté : 1er projet à droite, 2e à gauche, 3e à droite…
         if (N > 5) {
             var loader = new THREE.TextureLoader();
             var panel = document.querySelector("#portfolio > .container") || stops[5];
@@ -228,7 +229,7 @@
             var sizeBoard = function () { screen.scale.set(1, aspect, 1); boardFrame.scale.set(1.04, aspect + 0.04, 1); };
             sizeBoard();
 
-            var shown = -1, wanted = 0, fade = 0, vis = 0, D = 7, ray = new THREE.Vector3(), fwd = new THREE.Vector3();
+            var shown = -1, wanted = 0, side = 1, fade = 0, vis = 0, D = 7, ray = new THREE.Vector3(), fwd = new THREE.Vector3();
             var getTex = function (src, cb) {
                 if (texCache[src]) { if (texCache[src].image) cb(texCache[src]); return; }
                 texCache[src] = loader.load(encodeURI(src), function (t) { t.encoding = THREE.sRGBEncoding; cb(t); });
@@ -246,17 +247,23 @@
                 if (best < 0) best = covers.findIndex(function (s, k) { return s && cards[k].offsetParent !== null; });
                 return Math.max(best, 0);
             };
+            // Rang du projet parmi les cartes affichées (le filtre peut en masquer)
+            var sideOf = function (k) {
+                var n = 0;
+                for (var q = 0; q < k; q++) if (covers[q] && cards[q].offsetParent !== null) n++;
+                return n % 2 === 0 ? 1 : -1;
+            };
             var showCover = function (k) {
                 getTex(covers[k], function (t) {
                     if (wanted !== k) return;
-                    shown = k;
+                    shown = k; side = sideOf(k);
                     screenMat.map = t; screenMat.color.set(0xffffff); screenMat.needsUpdate = true;
                     aspect = t.image.height / t.image.width; sizeBoard();
                 });
             };
             animated.push(function (t, dt) {
                 var r = panel.getBoundingClientRect();
-                var marg = innerWidth - r.right;
+                var marg = side > 0 ? innerWidth - r.right : r.left;
                 var wpx = Math.min(marg - 64, 440);
                 if (wpx * aspect > innerHeight * 0.6) wpx = innerHeight * 0.6 / aspect;
                 var ok = r.top < innerHeight * 0.5 && r.bottom > innerHeight * 0.5 && wpx > 120;
@@ -265,7 +272,8 @@
                 if (!board.visible) return;
                 // Écran posé dans la marge, à 7 m devant le visiteur
                 camera.updateMatrixWorld();
-                ray.set(((r.right + marg / 2) / innerWidth) * 2 - 1, -((innerHeight * 0.5 + Math.sin(t * 0.8) * 4) / innerHeight) * 2 + 1, 0.5)
+                var cxp = side > 0 ? r.right + marg / 2 : marg / 2;
+                ray.set((cxp / innerWidth) * 2 - 1, -((innerHeight * 0.5 + Math.sin(t * 0.8) * 4) / innerHeight) * 2 + 1, 0.5)
                     .unproject(camera).sub(camera.position).normalize();
                 camera.getWorldDirection(fwd);
                 board.position.copy(camera.position).addScaledVector(ray, D / ray.dot(fwd));
@@ -278,7 +286,7 @@
                     if (fade === 0) showCover(wanted);
                 } else fade = Math.min(1, fade + dt * 4);
                 screenMat.opacity = fade * vis;
-                frameMat.opacity = 0.3 * vis;
+                frameMat.opacity = 0.3 * vis * fade;
             });
         }
 
