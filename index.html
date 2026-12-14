@@ -142,7 +142,7 @@
                             <!-- Stats -->
                             <div class="home-stats">
                                 <div class="stat-item">
-                                    <span class="stat-number" data-target="7">0</span>
+                                    <span class="stat-number" data-target="8">0</span>
                                     <span class="stat-label" data-i18n="stats_projects">Projets réalisés</span>
                                 </div>
                                 <div class="stat-item">
@@ -607,7 +607,53 @@
             </div>
         </div>
 
-        <!-- ===== PROJET 7 (position 2) ===== -->
+        <!-- ===== PROJET 9 (position 2) ===== -->
+        <div class="project-card padd-15 reveal" data-category="web">
+            <div class="project-card-header">
+                <button type="button" class="project-cover" onclick="openModalFromCarousel('carousel-9', 0)" aria-label="Agrandir les captures : Gestion des notes — Application scolaire">
+                    <img src="images/notes-directeur-tableau-de-bord.webp" loading="lazy" alt="Tableau de bord du directeur : effectifs, décisions par classe et moyenne par matière">
+                    <span class="project-cover-count"><i class="fas fa-images"></i> 11</span>
+                </button>
+                <div class="project-card-info">
+                    <h2 data-i18n="proj_title_9">Gestion des notes — Application scolaire</h2>
+                    <p class="project-meta"><i class="fas fa-user-tie"></i> <span data-i18n="proj_meta_9">Application web · Établissement scolaire</span></p>
+                    <p data-i18n="proj_desc_9">Application web de gestion des notes avec trois espaces : le directeur pilote l'établissement (classes, matières, attributions, graphiques), le chef de département saisit les devoirs et rédige les appréciations, l'étudiant consulte ses moyennes. Calcul automatique des moyennes pondérées, rangs et décisions, bulletins PDF.</p>
+                    <span class="project-tech-tag">PHP</span>
+                    <span class="project-tech-tag">MySQL</span>
+                    <span class="project-tech-tag">Bootstrap</span>
+                    <span class="project-tech-tag">Chart.js</span>
+                    <span class="project-tech-tag">TCPDF</span>
+                    <div class="project-card-btns">
+                        <button class="proj-btn btn-images" onclick="openCarousel('carousel-9')">
+                            <i class="fas fa-images"></i> <span data-i18n="btn_show_images">Voir les images</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <!-- Carousel 9 -->
+            <div class="proj-carousel closed" id="carousel-9">
+                <button class="carousel-arrow left" onclick="slideCarousel('carousel-9',-1)"><i class="fas fa-chevron-left"></i></button>
+                <div class="carousel-track-wrap">
+                    <div class="carousel-track">
+                        <div class="carousel-slide"><img src="images/notes-directeur-tableau-de-bord.webp" loading="lazy" alt="Gestion des notes : tableau de bord du directeur"><span>Directeur : tableau de bord</span></div>
+                        <div class="carousel-slide"><img src="images/notes-resultats.webp" loading="lazy" alt="Gestion des notes : résultats de classe avec rangs et décisions"><span>Résultats, rangs et décisions</span></div>
+                        <div class="carousel-slide"><img src="images/notes-liste-notes.webp" loading="lazy" alt="Gestion des notes : liste de toutes les notes"><span>Directeur : toutes les notes</span></div>
+                        <div class="carousel-slide"><img src="images/notes-fiche-etudiant.webp" loading="lazy" alt="Gestion des notes : fiche d'un étudiant avec ses notes"><span>Fiche étudiant</span></div>
+                        <div class="carousel-slide"><img src="images/notes-attributions.webp" loading="lazy" alt="Gestion des notes : attributions des matières aux classes"><span>Attributions classes / matières</span></div>
+                        <div class="carousel-slide"><img src="images/notes-chef-tableau-de-bord.webp" loading="lazy" alt="Gestion des notes : espace du chef de département"><span>Chef de département : accueil</span></div>
+                        <div class="carousel-slide"><img src="images/notes-saisie.webp" loading="lazy" alt="Gestion des notes : saisie des devoirs d'une classe"><span>Saisie des devoirs et appréciations</span></div>
+                        <div class="carousel-slide"><img src="images/notes-bulletins.webp" loading="lazy" alt="Gestion des notes : bulletins d'une classe"><span>Bulletins PDF par classe</span></div>
+                        <div class="carousel-slide"><img src="images/notes-etudiant-tableau-de-bord.webp" loading="lazy" alt="Gestion des notes : espace étudiant"><span>Étudiant : mon espace</span></div>
+                        <div class="carousel-slide"><img src="images/notes-etudiant-mes-notes.webp" loading="lazy" alt="Gestion des notes : notes et moyennes de l'étudiant"><span>Étudiant : notes et moyennes</span></div>
+                        <div class="carousel-slide"><img src="images/notes-connexion.webp" loading="lazy" alt="Gestion des notes : page de connexion par rôle"><span>Connexion par rôle</span></div>
+                    </div>
+                </div>
+                <button class="carousel-arrow right" onclick="slideCarousel('carousel-9',1)"><i class="fas fa-chevron-right"></i></button>
+                <div class="carousel-dots" id="dots-carousel-9"></div>
+            </div>
+        </div>
+
+        <!-- ===== PROJET 7 (position 3) ===== -->
         <div class="project-card padd-15 reveal" data-category="web mobile desktop">
             <div class="project-card-header">
                 <button type="button" class="project-cover" onclick="openModalFromCarousel('carousel-7', 0)" aria-label="Agrandir les captures : HÔTEL YA — Système de Gestion Hôtelière">
