@@ -19,6 +19,9 @@ console.log('✅ Dossier public créé');
 // (La veille emploi dans scripts/ et services/ tourne sur GitHub Actions, pas sur le site.)
 const filesToCopy = [
   'index.html',
+  'robots.txt',
+  'sitemap.xml',
+  'google8a9198459b77fcd0.html', // validation Google Search Console : ne pas supprimer
   'css',
   'js',
   'images',

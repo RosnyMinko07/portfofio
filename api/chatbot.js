@@ -1,4 +1,4 @@
-// api/chatbot.js - Chatbot polyvalent (Rosny + questions générales)
+// api/chatbot.js - Chatbot polyvalent (Rodrigue + questions générales)
 
 // Limites anti-abus (protègent les crédits OpenRouter)
 const MAX_MESSAGE_LENGTH = 1000;
@@ -99,11 +99,11 @@ module.exports = async (req, res) => {
              (lower.includes('offre') && (lower.includes('gabon') || lower.includes('libreville') || lower.includes('dev') || lower.includes('informatique') || lower.includes('agent')));
     }
 
-    // Fonction pour détecter si c'est une question sur Rosny
+    // Fonction pour détecter si c'est une question sur Rodrigue
     function isAboutRosny(text) {
       const lowerText = text.toLowerCase();
       const rosnyKeywords = [
-        'rosny', 'otsina', 'développeur', 'freelance', 'portfolio',
+        'rosny', 'rodrigue', 'otsina', 'développeur', 'freelance', 'portfolio',
         'compétence', 'projet', 'contact', 'email', 'téléphone',
         'github', 'linkedin', 'cv', 'expérience', 'formation',
         'service', 'tarif', 'prix', 'mission', 'client',
@@ -120,17 +120,17 @@ module.exports = async (req, res) => {
     // Construire le système de messages adaptatif
     const messages = [];
     
-    // Déterminer si c'est une question sur Rosny
+    // Déterminer si c'est une question sur Rodrigue
     const aboutRosny = isAboutRosny(message);
     
     if (aboutRosny) {
-      // Mode "Assistant de Rosny"
+      // Mode "Assistant de Rodrigue"
       messages.push({
         role: "system",
-        content: `Tu es l'assistant personnel de Rosny OTSINA, développeur web et mobile freelance.
+        content: `Tu es l'assistant personnel de Rodrigue OTSINA, développeur web et mobile freelance.
 
-INFORMATIONS SUR ROSNY:
-• Nom: Rosny OTSINA
+INFORMATIONS SUR RODRIGUE:
+• Nom: Rodrigue OTSINA
 • Profession: Développeur Full Stack Freelance
 • Localisation: Libreville, Gabon
 • Email: rodrigueotsina@gmail.com
@@ -161,13 +161,13 @@ SERVICES:
 
 TON RÔLE:
 - Réponds en français de manière professionnelle et amicale
-- Pour les questions sur Rosny, utilise les informations ci-dessus
+- Pour les questions sur Rodrigue, utilise les informations ci-dessus
 - Pour les autres questions, réponds normalement comme un assistant IA
 - Encourage le contact pour les projets professionnels
 - Utilise des emojis modérément
 - Sois concis mais informatif
 
-NE DIS PAS que tu es une IA, présente-toi comme l'assistant de Rosny.`
+NE DIS PAS que tu es une IA, présente-toi comme l'assistant de Rodrigue.`
       });
     } else {
       // Mode "Assistant général"
@@ -244,7 +244,7 @@ Tu peux répondre à presque toutes les questions dans ces limites.`
               'Authorization': `Bearer ${apiKey}`,
               'Content-Type': 'application/json',
               'HTTP-Referer': req.headers.origin || 'https://rosny-portfolio.vercel.app',
-              'X-Title': 'Rosny Portfolio Chatbot'
+              'X-Title': 'Rodrigue Portfolio Chatbot'
             },
             body: JSON.stringify({
               model: model,
@@ -291,10 +291,10 @@ Tu peux répondre à presque toutes les questions dans ces limites.`
       const lowerMessage = message.toLowerCase();
       
       if (aboutRosny) {
-        // Fallback pour questions sur Rosny
+        // Fallback pour questions sur Rodrigue
         if (isJobSearch(message)) {
           aiResponse = "🇬🇦 **Système Multi-Agents IA : Chasse d'Emploi au Gabon**\n\n" +
-            "J'ai activé le workflow en 4 étapes pour le profil de **Rosny OTSINA** (Développeur Full Stack, Libreville) :\n\n" +
+            "J'ai activé le workflow en 4 étapes pour le profil de **Rodrigue OTSINA** (Développeur Full Stack, Libreville) :\n\n" +
             "🤖 **Processus des 4 Agents :**\n" +
             "1. 📄 **Agent 1 (Profil)** : Extraction des compétences clés (Laravel, Flutter, Node.js, Python, INPTIC, Master IA).\n" +
             "2. 🌐 **Agent 2 (Scraping Gabon)** : 5 opportunités tech ciblées identifiées à Libreville.\n" +
@@ -305,7 +305,7 @@ Tu peux répondre à presque toutes les questions dans ces limites.`
             "📍 Libreville (Bvd Triomphal) | Contrat : **CDI**\n" +
             "⭐ **Score de compatibilité : 98%**\n" +
             "✅ *Points forts :* React, Node.js, Python, SQL, disponibilité immédiate à Libreville.\n" +
-            "📁 *Dossier à fournir :* CV Rosny à jour, lettre de motivation ciblée, lien du portfolio.\n" +
+            "📁 *Dossier à fournir :* CV Rodrigue à jour, lettre de motivation ciblée, lien du portfolio.\n" +
             "🔗 [Postuler sur AltEmploi](https://www.altemploi5.com) | Contact : `recrutement@altemploi5.com`\n\n" +
             "🥈 **2. Développeur Web & Mobile Flutter / Laravel (H/F)** — *Gabon du Numérique*\n" +
             "📍 Libreville | Contrat : **CDI / Mission**\n" +
@@ -327,21 +327,21 @@ Tu peux répondre à presque toutes les questions dans ces limites.`
             "---\n" +
             "📄 *Le rapport complet avec analyse détaillée et guide d'action a été généré dans le fichier `RAPPORT_OFFRES_EMPLOI_GABON.md` à la racine de votre projet !*";
         } else if (lowerMessage.includes('contact') || lowerMessage.includes('email') || lowerMessage.includes('téléphone') || lowerMessage.includes('tel')) {
-          aiResponse = "📧 **Contact de Rosny OTSINA :**\n\n" +
+          aiResponse = "📧 **Contact de Rodrigue OTSINA :**\n\n" +
                       "• Email : rodrigueotsina@gmail.com\n" +
                       "• Téléphone / WhatsApp : +241 077 12 24 85\n" +
                       "• Localisation : Libreville, Gabon\n\n" +
                       "💼 Disponible pour vos projets web et mobile ! N'hésitez pas à le contacter.";
         } else if (lowerMessage.includes('compétence') || lowerMessage.includes('technique') || lowerMessage.includes('sait faire')) {
-          aiResponse = "💼 **Compétences techniques de Rosny :**\n\n" +
+          aiResponse = "💼 **Compétences techniques de Rodrigue :**\n\n" +
                       "**Frontend :** HTML5, CSS3, JavaScript, React.js, Vue.js, Bootstrap\n" +
                       "**Backend :** PHP/Laravel, Node.js/Express.js, Python/Django, Java\n" +
                       "**Mobile :** Flutter, Android (Java/Kotlin)\n" +
                       "**Base de données :** MySQL, PostgreSQL, MongoDB\n" +
                       "**DevOps & Outils :** Docker, Git, CI/CD, Sécurité\n\n" +
-                      "🌟 Rosny est un développeur Full Stack expérimenté !";
+                      "🌟 Rodrigue est un développeur Full Stack expérimenté !";
         } else if (lowerMessage.includes('projet') || lowerMessage.includes('réalisation')) {
-          aiResponse = "📁 **Projets réalisés par Rosny :**\n\n" +
+          aiResponse = "📁 **Projets réalisés par Rodrigue :**\n\n" +
                       "1. Tonti, application mobile personnelle dédiée aux personnes qui font des tontines (Flutter, Supabase)\n" +
                       "2. Application de traduction des langues gabonaises\n" +
                       "3. Système de facturation TECH INFO PLUS\n" +
@@ -352,12 +352,12 @@ Tu peux répondre à presque toutes les questions dans ces limites.`
                       "💪 Un portfolio varié qui démontre son expertise !";
         } else if (lowerMessage.includes('prix') || lowerMessage.includes('tarif') || lowerMessage.includes('coût')) {
           aiResponse = "💰 **Tarifs & Services :**\n\n" +
-                      "Les tarifs de Rosny varient selon la complexité du projet. Pour un devis personnalisé :\n\n" +
+                      "Les tarifs de Rodrigue varient selon la complexité du projet. Pour un devis personnalisé :\n\n" +
                       "📧 rodrigueotsina@gmail.com\n" +
                       "📞 +241 077 12 24 85\n\n" +
                       "Il répond sous 24h avec une proposition adaptée à votre budget !";
         } else {
-          aiResponse = "👋 Je suis l'assistant de **Rosny OTSINA**, développeur freelance Full Stack.\n\n" +
+          aiResponse = "👋 Je suis l'assistant de **Rodrigue OTSINA**, développeur freelance Full Stack.\n\n" +
                       "📧 **Contact :** rodrigueotsina@gmail.com\n" +
                       "📞 **Téléphone / WhatsApp :** +241 077 12 24 85\n\n" +
                       "✨ Il est spécialisé en développement web, mobile et création d'API.\n\n" +
@@ -367,14 +367,14 @@ Tu peux répondre à presque toutes les questions dans ces limites.`
         // Fallback pour questions générales avec réponse plus utile
         aiResponse = "🤖 **DeepSeek API temporairement indisponible**\n\n" +
                     "En attendant, voici quelques informations :\n\n" +
-                    "💼 **À propos de Rosny OTSINA :**\n" +
+                    "💼 **À propos de Rodrigue OTSINA :**\n" +
                     "Développeur Full Stack freelance basé à Libreville, Gabon.\n" +
                     "Spécialisé dans les applications web, mobiles et API.\n\n" +
                     "📧 **Contact :** rodrigueotsina@gmail.com\n" +
                     "📞 **Tél :** +241 077 12 24 85\n\n" +
                     "🔄 **Conseil :** Rafraîchissez la page ou réessayez dans quelques minutes.\n\n" +
                     "📝 **Votre question était :** \"" + message.substring(0, 100) + (message.length > 100 ? "..." : "") + "\"\n\n" +
-                    "Pour une réponse plus précise, veuillez contacter Rosny directement ou réessayer plus tard.";
+                    "Pour une réponse plus précise, veuillez contacter Rodrigue directement ou réessayer plus tard.";
       }
       usedModel = 'Mode Hors-ligne (API temporairement indisponible)';
     }
@@ -392,7 +392,7 @@ Tu peux répondre à presque toutes les questions dans ces limites.`
     // Réponse d'erreur finale
     const errorMessage = "⚠️ **Problème technique rencontré**\n\n" +
                         "L'assistant rencontre des difficultés momentanées.\n\n" +
-                        "📧 **Contacter Rosny OTSINA (développeur freelance) :**\n" +
+                        "📧 **Contacter Rodrigue OTSINA (développeur freelance) :**\n" +
                         "• Email : rodrigueotsina@gmail.com\n" +
                         "• Téléphone / WhatsApp : +241 077 12 24 85\n\n" +
                         "🔧 **Solution :** Rafraîchissez la page ou réessayez dans quelques instants.\n\n" +

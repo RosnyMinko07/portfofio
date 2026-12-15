@@ -205,7 +205,7 @@ document.addEventListener('DOMContentLoaded', function () {
     waves.forEach(w => w.classList.toggle('active', show));
   }
 
-  // ===================== DONNÉES ROSNY =====================
+  // ===================== DONNÉES RODRIGUE =====================
   const projets = [
     {
       id: 1,
@@ -246,14 +246,14 @@ document.addEventListener('DOMContentLoaded', function () {
     {
       id: 6,
       nom: "Portfolio Professionnel",
-      desc: "Site web portfolio responsive présentant les compétences, projets et services de Rosny OTSINA avec chatbot IA intégré et synthèse vocale.",
+      desc: "Site web portfolio responsive présentant les compétences, projets et services de Rodrigue OTSINA avec chatbot IA intégré et synthèse vocale.",
       tech: "HTML, CSS, JavaScript, Node.js",
       date: "2025"
     }
   ];
 
   const rosnyData = {
-    nom: "Rosny OTSINA MINKO Jean Rodrigue Rismin",
+    nom: "Rodrigue OTSINA MINKO (Jean Rodrigue Rismin)",
     titre: "Développeur Web et Mobile Freelance",
     email: "rodrigueotsina@gmail.com",
     phone: "+241 077 12 24 85",
@@ -300,7 +300,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   function buildProjectsResponse() {
-    let response = "Voici les 6 projets de Rosny OTSINA :\n\n";
+    let response = "Voici les 6 projets de Rodrigue OTSINA :\n\n";
     projets.forEach((p, i) => {
       response += `${i + 1}. ${p.nom}\n`;
       response += `   ${p.desc}\n`;
@@ -314,7 +314,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   function buildGabonJobHunterResponse() {
     return `🇬🇦 **Système Multi-Agents IA : Chasse d'Emploi au Gabon**\n\n` +
-      `J'ai activé le workflow en 4 étapes pour le profil de **Rosny OTSINA** (Développeur Full Stack Web & Mobile, Libreville) :\n\n` +
+      `J'ai activé le workflow en 4 étapes pour le profil de **Rodrigue OTSINA** (Développeur Full Stack Web & Mobile, Libreville) :\n\n` +
       `🤖 **Les 4 Agents en action :**\n` +
       `1. 📄 **Agent 1 (Profil)** : Extraction des compétences clés (Licence INPTIC Génie Logiciel + Master IA, Laravel, Flutter, Node.js, Python, MySQL).\n` +
       `2. 🌐 **Agent 2 (Scraping Gabon)** : 5 opportunités ciblées identifiées à Libreville.\n` +
@@ -325,7 +325,7 @@ document.addEventListener('DOMContentLoaded', function () {
       `📍 Libreville (Bvd Triomphal) | Contrat : **CDI**\n` +
       `⭐ **Score de compatibilité : 98%**\n` +
       `✅ *Points forts :* React, Node.js, Python, bases SQL, disponibilité immédiate à Libreville.\n` +
-      `📁 *Dossier à fournir :* CV Rosny à jour, lettre de motivation ciblée, lien du portfolio.\n` +
+      `📁 *Dossier à fournir :* CV Rodrigue à jour, lettre de motivation ciblée, lien du portfolio.\n` +
       `🔗 [Postuler sur AltEmploi](https://www.altemploi5.com) | Contact : \`recrutement@altemploi5.com\`\n\n` +
       `🥈 **2. Développeur Web & Mobile Flutter / Laravel (H/F)** — *Gabon du Numérique*\n` +
       `📍 Libreville | Contrat : **CDI / Mission**\n` +
@@ -371,35 +371,35 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     if (lower.includes('compétence') || lower.includes('competence') || lower.includes('skill') || lower.includes('technologie')) {
-      return `Rosny maîtrise :\n\nFrontend : ${rosnyData.competences.frontend.join(', ')}\n\nBackend : ${rosnyData.competences.backend.join(', ')}\n\nMobile : ${rosnyData.competences.mobile.join(', ')}\n\nBases de données : ${rosnyData.competences.databases.join(', ')}\n\nAutres : ${rosnyData.competences.autres.join(', ')}`;
+      return `Rodrigue maîtrise :\n\nFrontend : ${rosnyData.competences.frontend.join(', ')}\n\nBackend : ${rosnyData.competences.backend.join(', ')}\n\nMobile : ${rosnyData.competences.mobile.join(', ')}\n\nBases de données : ${rosnyData.competences.databases.join(', ')}\n\nAutres : ${rosnyData.competences.autres.join(', ')}`;
     }
 
     if (lower.includes('contact') || lower.includes('email') || lower.includes('téléphone') || lower.includes('joindre')) {
-      return `Pour contacter Rosny :\n\nEmail : ${rosnyData.email}\nTéléphone / WhatsApp : ${rosnyData.phone}\nLocalisation : ${rosnyData.location}\nDisponibilité : ${rosnyData.disponibilite}`;
+      return `Pour contacter Rodrigue :\n\nEmail : ${rosnyData.email}\nTéléphone / WhatsApp : ${rosnyData.phone}\nLocalisation : ${rosnyData.location}\nDisponibilité : ${rosnyData.disponibilite}`;
     }
 
     if (lower.includes('service') || lower.includes('prestations') || lower.includes('propose') || lower.includes('tes offres')) {
-      return `Rosny propose les services suivants :\n\n${rosnyData.services.map((s, i) => `${i + 1}. ${s}`).join('\n')}`;
+      return `Rodrigue propose les services suivants :\n\n${rosnyData.services.map((s, i) => `${i + 1}. ${s}`).join('\n')}`;
     }
 
     if (lower.includes('formation') || lower.includes('étude') || lower.includes('diplôme') || lower.includes('université')) {
-      return `Formation de Rosny :\n\n${rosnyData.formation.licence}\n\n${rosnyData.formation.master}`;
+      return `Formation de Rodrigue :\n\n${rosnyData.formation.licence}\n\n${rosnyData.formation.master}`;
     }
 
-    if (lower.includes('qui') && (lower.includes('rosny') || lower.includes('toi') || lower.includes('vous'))) {
+    if (lower.includes('qui') && (lower.includes('rosny') || lower.includes('rodrigue') || lower.includes('toi') || lower.includes('vous'))) {
       return `Je suis Sophia, l'assistante IA de ${rosnyData.nom}. Il est ${rosnyData.titre} basé à ${rosnyData.location}. Il est ${rosnyData.disponibilite} pour vos projets !`;
     }
 
     if (lower.includes('bonjour') || lower.includes('salut') || lower.includes('hello') || lower.includes('bonsoir')) {
-      return `Bonjour ! Je suis Sophia, l'assistante IA de Rosny OTSINA. Comment puis-je vous aider aujourd'hui ? Je peux vous parler de ses projets, compétences, services ou vous donner ses coordonnées.`;
+      return `Bonjour ! Je suis Sophia, l'assistante IA de Rodrigue OTSINA. Comment puis-je vous aider aujourd'hui ? Je peux vous parler de ses projets, compétences, services ou vous donner ses coordonnées.`;
     }
 
     if (lower.includes('processus') || lower.includes('méthode') || lower.includes('methode') || lower.includes('workflow') || lower.includes('comment tu travailles') || lower.includes('comment travail') || lower.includes('étape') || lower.includes('etape') || lower.includes('how do you work') || lower.includes('methodology')) {
       const isEn = window.currentLang === 'en';
       if (isEn) {
-        return `Here is Rosny's 5-step methodology for building projects:\n\n1. Discovery & Analysis\n2. Design & Architecture\n3. Development & Testing\n4. Cloud Deployment & Delivery\n5. Support & Maintenance\n\nYou can explore each step in detail in the "Process" section of this portfolio!`;
+        return `Here is Rodrigue's 5-step methodology for building projects:\n\n1. Discovery & Analysis\n2. Design & Architecture\n3. Development & Testing\n4. Cloud Deployment & Delivery\n5. Support & Maintenance\n\nYou can explore each step in detail in the "Process" section of this portfolio!`;
       }
-      return `Voici le processus de travail en 5 étapes appliqué par Rosny pour chaque projet :\n\n${rosnyData.processus.join('\n\n')}\n\nVous pouvez découvrir chaque étape en détail dans la section « Processus » de ce portfolio !`;
+      return `Voici le processus de travail en 5 étapes appliqué par Rodrigue pour chaque projet :\n\n${rosnyData.processus.join('\n\n')}\n\nVous pouvez découvrir chaque étape en détail dans la section « Processus » de ce portfolio !`;
     }
 
     return null; // Passer à l'API

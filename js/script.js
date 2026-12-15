@@ -23,7 +23,7 @@ const translations = {
 
         // About
         about_title: "A Propos de Moi",
-        about_subtitle: "Je suis Rosny, <span>Développeur Web et Mobile Freelance</span>",
+        about_subtitle: "Je suis Rodrigue, <span>Développeur Web et Mobile Freelance</span>",
         about_desc: "Je crée des applications web et mobiles <strong>fiables et évolutives</strong>, alliant <strong>technique, design et performance</strong>. Mon objectif : transformer vos besoins en solutions fonctionnelles et maintenables, du concept jusqu’au déploiement.",
         about_nationality: "Nationalité : ",
         about_nationality_val: "Gabonaise",
@@ -139,7 +139,7 @@ const translations = {
         btn_demo: "Voir la démo",
 
         // Modals
-        cv_modal_title: "CV — Rosny OTSINA",
+        cv_modal_title: "CV — Rodrigue OTSINA",
         cv_modal_dl: "Télécharger le CV",
         cv_fallback_text: "Aperçu non disponible sur ce navigateur.",
         cert_modal_title: "Certificat",
@@ -176,7 +176,7 @@ const translations = {
 
         // Chatbot
         chat_status: "En ligne &bull; Voix féminine",
-        chat_welcome: "Bonjour ! Je suis Sophia, l'assistante IA de Rosny OTSINA. Je peux vous parler de ses projets, compétences et services. Comment puis-je vous aider ?",
+        chat_welcome: "Bonjour ! Je suis Sophia, l'assistante IA de Rodrigue OTSINA. Je peux vous parler de ses projets, compétences et services. Comment puis-je vous aider ?",
         chat_play_title: "Lire ce message",
         chat_now: "À l'instant",
         chat_input_ph: "Posez votre question à Sophia..."
@@ -205,7 +205,7 @@ const translations = {
 
         // About
         about_title: "About Me",
-        about_subtitle: "I am Rosny, <span>Freelance Web & Mobile Developer</span>",
+        about_subtitle: "I am Rodrigue, <span>Freelance Web & Mobile Developer</span>",
         about_desc: "I build reliable and scalable web and mobile applications, blending <strong>engineering, design, and performance</strong>. My objective: turn your vision into reliable, maintainable solutions from initial concept to deployment.",
         about_nationality: "Nationality: ",
         about_nationality_val: "Gabonese",
@@ -321,7 +321,7 @@ const translations = {
         btn_demo: "Live Demo",
 
         // Modals
-        cv_modal_title: "Resume — Rosny OTSINA",
+        cv_modal_title: "Resume — Rodrigue OTSINA",
         cv_modal_dl: "Download Resume",
         cv_fallback_text: "Preview not available on this browser.",
         cert_modal_title: "Certificate",
@@ -358,7 +358,7 @@ const translations = {
 
         // Chatbot
         chat_status: "Online &bull; Voice Assistant",
-        chat_welcome: "Hello! I am Sophia, the AI assistant of Rosny OTSINA. I can tell you all about his projects, skills, and services. How can I help you today?",
+        chat_welcome: "Hello! I am Sophia, the AI assistant of Rodrigue OTSINA. I can tell you all about his projects, skills, and services. How can I help you today?",
         chat_play_title: "Play this message",
         chat_now: "Just now",
         chat_input_ph: "Ask Sophia a question..."
