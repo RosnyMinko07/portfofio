@@ -56,31 +56,20 @@
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 
     <!--- CSS Files -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
     <link rel="stylesheet" href="css/style.css">
     <!-- FontAwesome chargé en async -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"></noscript>
-    <!-- Style Switcher -->
-    <link rel="stylesheet" href="css/skins/color-1.css" class="alternate-style" title="color-1">
-    <link rel="stylesheet" href="css/skins/color-2.css" class="alternate-style" title="color-2" disabled>
-    <link rel="stylesheet" href="css/skins/color-3.css" class="alternate-style" title="color-3" disabled>
-    <link rel="stylesheet" href="css/skins/color-4.css" class="alternate-style" title="color-4" disabled>
-    <link rel="stylesheet" href="css/style-switcher.css">
-    <!-- Promenade 3D : ordinateur, tablette et mobile (sauf si « réduire les animations » est activé) -->
-    <script>
-    (function () {
-        var ok = !matchMedia('(prefers-reduced-motion: reduce)').matches && !!window.WebGLRenderingContext;
-        if (!ok) return;
-        var root = document.documentElement;
-        root.classList.add('walk');
-        if (window.innerWidth < 1024 || !matchMedia('(pointer: fine)').matches) root.classList.add('walk-touch');
-    })();
-    </script>
-    <link rel="stylesheet" href="css/walk3d.css">
     <link rel="stylesheet" href="css/motion.css">
+    <link rel="stylesheet" href="css/kinetic.css">
 </head>
 
-<body class="dark">
+<body>
+    <!-- La forme rouge qui traverse tout le site (js/kinetic.js) -->
+    <div class="kx-shape" aria-hidden="true"></div>
+
 
     <!-- ===== INTRO (rideaux) ===== -->
     <div id="page-loader" role="button" tabindex="0" aria-label="Passer l'intro">
@@ -147,36 +136,36 @@
         <div class="main-content">
             <!-- Nav-bar-->
             <section class="home active section" id="home">
-                <div class="container">
-                    <div class="row">
-                        <div class="home-info padd-15">
-                            <h3 class="hello"><span data-i18n="home_hello">Salut, moi c'est</span> <span class="name">Rodrigue OTSINA </span></h3>
-                            <h3 class="my-profession"><span data-i18n="home_iam">Je suis</span> <span class="typing">Freelance</span></h3>
-                            <p data-i18n="home_desc">Développeur Web et Mobile freelance, je crée des applications robustes, évolutives et maintenables,
-                                 du backend au frontend, en passant par le design et le déploiement. Mon portfolio présente mes projets,
-                                  alliant techniques modernes, créativité et solutions concrètes, pour démontrer ma capacité à mener un projet de A à Z.</p>
-                            <a href="#contact" data-section-index="1" class="btn hire-me" data-i18n="home_hire_me">Engagez moi</a>
-
-                            <!-- Stats -->
-                            <div class="home-stats">
-                                <div class="stat-item">
-                                    <span class="stat-number" data-target="8">0</span>
-                                    <span class="stat-label" data-i18n="stats_projects">Projets réalisés</span>
-                                </div>
-                                <div class="stat-item">
-                                    <span class="stat-number" data-target="3">0</span>
-                                    <span class="stat-label" data-i18n="stats_years">Ans d'expérience</span>
-                                </div>
-                                <div class="stat-item">
-                                    <span class="stat-number" data-target="10">0</span>
-                                    <span class="stat-label" data-i18n="stats_tech">Technologies</span>
-                                </div>
-                            </div>
+                <div class="kx-track" id="kx-hero">
+                <div class="kx-stage">
+                    <div class="kx-poster">
+                        <h1 class="kx-name" aria-label="Rodrigue OTSINA">
+                            <span class="kx-line kx-l1" data-slice aria-hidden="true">RODRIGUE</span>
+                            <span class="kx-line kx-l2" data-slice aria-hidden="true">OTSINA</span>
+                        </h1>
+                        <div class="kx-slot">
+                            <img class="kx-portrait-img" src="images/ross-detoure.webp" width="764" height="1099" alt="Portrait de Rodrigue OTSINA, développeur web et mobile freelance">
                         </div>
-                        <div class="home-img padd-15">
-                            <img src="images/ross-detoure.webp" width="764" height="1099" alt="Portrait de Rodrigue OTSINA, développeur web et mobile freelance">
+                        <div class="kx-intro">
+                            <p class="kx-role"><span class="typing">Développement logiciel</span></p>
+                            <p class="kx-lead" data-i18n="home_lead">Développeur Web et Mobile freelance, je crée des applications robustes, évolutives et maintenables.</p>
+                            <a href="#contact" class="btn hire-me" data-i18n="home_hire_me">Engagez moi</a>
                         </div>
                     </div>
+                    <div class="kx-statement">
+                        <p class="kx-lines">
+                            <span class="kx-mask"><span data-i18n="home_line_1">Du backend</span></span>
+                            <span class="kx-mask"><span data-i18n="home_line_2">au frontend,</span></span>
+                            <span class="kx-mask"><span data-i18n="home_line_3">du design</span></span>
+                            <span class="kx-mask"><span data-i18n="home_line_4">au déploiement.</span></span>
+                        </p>
+                        <div class="home-stats">
+                            <div class="stat-item"><span class="stat-number" data-target="8">0</span><span class="stat-label" data-i18n="stats_projects">Projets réalisés</span></div>
+                            <div class="stat-item"><span class="stat-number" data-target="3">0</span><span class="stat-label" data-i18n="stats_years">Ans d'expérience</span></div>
+                            <div class="stat-item"><span class="stat-number" data-target="10">0</span><span class="stat-label" data-i18n="stats_tech">Technologies</span></div>
+                        </div>
+                    </div>
+                </div>
                 </div>
             </section>
             <!-- Home section End-->
@@ -240,116 +229,51 @@
                 <h2 data-i18n="services_title">Services</h2>
             </div>
         </div>
-        <div class="row">
-            <!-- Service 1 -->
-            <div class="service-item padd-15">
-                <div class="service-item-inner">
-                    <div class="icon">
-                        <i class="fa fa-mobile-alt"></i>
-                    </div>
-                    <h4 data-i18n="srv_title_1">Développement Mobile</h4>
-                    <p data-i18n="srv_desc_1">Création d'applications Android et iOS performantes et intuitives, adaptées à vos besoins.</p>
-                </div>
-            </div>
+    </div>
 
-            <!-- Service 2 -->
-            <div class="service-item padd-15">
-                <div class="service-item-inner">
-                    <div class="icon">
-                        <i class="fa fa-laptop-code"></i>
-                    </div>
-                    <h4 data-i18n="srv_title_2">Développement Web</h4>
-                    <p data-i18n="srv_desc_2">Conception de sites web et logiciels robustes, modernes et évolutifs pour tous types de projets.</p>
-                </div>
-            </div>
-
-            <!-- Service 3 -->
-            <div class="service-item padd-15">
-                <div class="service-item-inner">
-                    <div class="icon">
-                        <i class="fa fa-database"></i>
-                    </div>
-                    <h4 data-i18n="srv_title_3">Gestion de Bases de Données</h4>
-                    <p data-i18n="srv_desc_3">Mise en place, organisation et sécurisation de vos données pour un accès fiable et protégé.</p>
-                </div>
-            </div>
-
-            <!-- Service 4 -->
-            <div class="service-item padd-15">
-                <div class="service-item-inner">
-                    <div class="icon">
-                        <i class="fa fa-shield-alt"></i>
-                    </div>
-                    <h4 data-i18n="srv_title_4">Sécurité Informatique</h4>
-                    <p data-i18n="srv_desc_4">Protection de vos systèmes et données sensibles contre les accès non autorisés et les menaces externes.</p>
-                </div>
-            </div>
-
-            <!-- Service 5 -->
-            <div class="service-item padd-15">
-                <div class="service-item-inner">
-                    <div class="icon">
-                        <i class="fa fa-tools"></i>
-                    </div>
-                    <h4 data-i18n="srv_title_5">Maintenance Informatique</h4>
-                    <p data-i18n="srv_desc_5">Assurance du bon fonctionnement de vos ordinateurs et serveurs, avec un suivi fiable et réactif.</p>
-                </div>
-            </div>
-
-            <!-- Service 6 -->
-            <div class="service-item padd-15">
-                <div class="service-item-inner">
-                    <div class="icon">
-                        <i class="fa fa-network-wired"></i>
-                    </div>
-                    <h4 data-i18n="srv_title_6">Administration Réseau</h4>
-                    <p data-i18n="srv_desc_6">Configuration, surveillance et gestion des infrastructures réseau pour garantir disponibilité et sécurité des communications.</p>
-                </div>
-            </div>
-
-            <!-- Service 7 -->
-            <div class="service-item padd-15">
-                <div class="service-item-inner">
-                    <div class="icon">
-                        <i class="fa fa-database"></i>
-                    </div>
-                    <h4 data-i18n="srv_title_7">Administration DBA</h4>
-                    <p data-i18n="srv_desc_7">Gestion, optimisation et maintenance de vos bases de données pour garantir performance, intégrité et disponibilité des données.</p>
-                </div>
-            </div>
-
-            <!-- Service 8 -->
-            <div class="service-item padd-15">
-                <div class="service-item-inner">
-                    <div class="icon">
-                        <i class="fa fa-pencil-ruler"></i>
-                    </div>
-                    <h4 data-i18n="srv_title_8">Conception de Maquettes</h4>
-                    <p data-i18n="srv_desc_8">Création de maquettes et prototypes UI/UX modernes et intuitifs avant le développement, pour valider l'expérience utilisateur.</p>
-                </div>
-            </div>
-
-            <!-- Service 9 -->
-            <div class="service-item padd-15">
-                <div class="service-item-inner">
-                    <div class="icon">
-                        <i class="fa fa-brain"></i>
-                    </div>
-                    <h4 data-i18n="srv_title_9">Solutions Intelligence Artificielle</h4>
-                    <p data-i18n="srv_desc_9">Intégration de solutions IA dans vos applications : chatbots, recommandations, analyse de données et automatisation intelligente.</p>
-                </div>
-            </div>
-
-            <!-- Service 10 -->
-            <div class="service-item padd-15">
-                <div class="service-item-inner">
-                    <div class="icon">
-                        <i class="fa fa-cloud-upload-alt"></i>
-                    </div>
-                    <h4 data-i18n="srv_title_10">Déploiement &amp; Cloud</h4>
-                    <p data-i18n="srv_desc_10">Déploiement de vos applications sur des plateformes cloud (Vercel, AWS, VPS) avec configuration CI/CD et gestion des environnements.</p>
-                </div>
-            </div>
+    <!-- Cadres en boucle infinie (js/kinetic.js) -->
+    <div class="kx-belt belt-services" role="region" aria-label="Services" tabindex="0">
+        <div class="kx-belt-track">
+            <article class="kx-card">
+                <h3 data-i18n="srv_title_1">Développement Mobile</h3>
+                <p data-i18n="srv_desc_1">Création d'applications Android et iOS performantes et intuitives, adaptées à vos besoins.</p>
+            </article>
+            <article class="kx-card">
+                <h3 data-i18n="srv_title_2">Développement Web</h3>
+                <p data-i18n="srv_desc_2">Conception de sites web et logiciels robustes, modernes et évolutifs pour tous types de projets.</p>
+            </article>
+            <article class="kx-card">
+                <h3 data-i18n="srv_title_3">Gestion de Bases de Données</h3>
+                <p data-i18n="srv_desc_3">Mise en place, organisation et sécurisation de vos données pour un accès fiable et protégé.</p>
+            </article>
+            <article class="kx-card">
+                <h3 data-i18n="srv_title_4">Sécurité Informatique</h3>
+                <p data-i18n="srv_desc_4">Protection de vos systèmes et données sensibles contre les accès non autorisés et les menaces externes.</p>
+            </article>
+            <article class="kx-card">
+                <h3 data-i18n="srv_title_5">Maintenance Informatique</h3>
+                <p data-i18n="srv_desc_5">Assurance du bon fonctionnement de vos ordinateurs et serveurs, avec un suivi fiable et réactif.</p>
+            </article>
+            <article class="kx-card">
+                <h3 data-i18n="srv_title_6">Administration Réseau</h3>
+                <p data-i18n="srv_desc_6">Configuration, surveillance et gestion des infrastructures réseau pour garantir disponibilité et sécurité des communications.</p>
+            </article>
+            <article class="kx-card">
+                <h3 data-i18n="srv_title_7">Administration DBA</h3>
+                <p data-i18n="srv_desc_7">Gestion, optimisation et maintenance de vos bases de données pour garantir performance, intégrité et disponibilité des données.</p>
+            </article>
+            <article class="kx-card">
+                <h3 data-i18n="srv_title_8">Conception de Maquettes</h3>
+                <p data-i18n="srv_desc_8">Création de maquettes et prototypes UI/UX modernes et intuitifs avant le développement, pour valider l'expérience utilisateur.</p>
+            </article>
+            <article class="kx-card">
+                <h3 data-i18n="srv_title_9">Solutions Intelligence Artificielle</h3>
+                <p data-i18n="srv_desc_9">Intégration de solutions IA dans vos applications : chatbots, recommandations, analyse de données et automatisation intelligente.</p>
+            </article>
+            <article class="kx-card">
+                <h3 data-i18n="srv_title_10">Déploiement &amp; Cloud</h3>
+                <p data-i18n="srv_desc_10">Déploiement de vos applications sur des plateformes cloud (Vercel, AWS, VPS) avec configuration CI/CD et gestion des environnements.</p>
+            </article>
         </div>
     </div>
 </section>
@@ -368,94 +292,64 @@
                 <p class="process-lead" data-i18n="process_lead">Une méthodologie éprouvée en 5 étapes pour transformer vos idées en solutions numériques fiables, performantes et évolutives.</p>
             </div>
         </div>
+    </div>
 
-        <div class="process-grid">
-            <!-- Étape 1 -->
-            <div class="process-card">
-                <div class="process-card-top">
-                    <span class="process-step-num">01</span>
-                    <div class="process-icon">
-                        <i class="fas fa-clipboard-list"></i>
-                    </div>
-                </div>
-                <h3 class="process-step-title" data-i18n="process_step_1_title">Cadrage &amp; Analyse</h3>
-                <p class="process-step-desc" data-i18n="process_step_1_desc">Compréhension approfondie de vos objectifs, analyse des besoins utilisateurs, étude de faisabilité et cahier des charges détaillé.</p>
-                <ul class="process-step-list">
-                    <li><i class="fas fa-check-circle"></i> <span data-i18n="process_step_1_b1">Recueil des besoins &amp; objectifs</span></li>
-                    <li><i class="fas fa-check-circle"></i> <span data-i18n="process_step_1_b2">Choix de la stack technique</span></li>
-                    <li><i class="fas fa-check-circle"></i> <span data-i18n="process_step_1_b3">Estimation &amp; roadmap projet</span></li>
+    <div class="kx-belt belt-process" role="region" aria-label="Processus" tabindex="0">
+        <div class="kx-belt-track">
+            <article class="kx-card">
+                <div class="kx-card-top"><span class="kx-num">1</span><span class="kx-fig kx-fig-1" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+                <h3 data-i18n="process_step_1_title">Cadrage &amp; Analyse</h3>
+                <p data-i18n="process_step_1_desc">Compréhension approfondie de vos objectifs, analyse des besoins utilisateurs, étude de faisabilité et cahier des charges détaillé.</p>
+                <ul>
+                    <li data-i18n="process_step_1_b1">Recueil des besoins &amp; objectifs</li>
+                    <li data-i18n="process_step_1_b2">Choix de la stack technique</li>
+                    <li data-i18n="process_step_1_b3">Estimation &amp; roadmap projet</li>
                 </ul>
-            </div>
-
-            <!-- Étape 2 -->
-            <div class="process-card">
-                <div class="process-card-top">
-                    <span class="process-step-num">02</span>
-                    <div class="process-icon">
-                        <i class="fas fa-pencil-ruler"></i>
-                    </div>
-                </div>
-                <h3 class="process-step-title" data-i18n="process_step_2_title">Design &amp; Architecture</h3>
-                <p class="process-step-desc" data-i18n="process_step_2_desc">Conception de l'architecture logicielle, modélisation des données et prototypage d'interfaces UI/UX intuitives et modernes.</p>
-                <ul class="process-step-list">
-                    <li><i class="fas fa-check-circle"></i> <span data-i18n="process_step_2_b1">Wireframes &amp; maquettes interactives</span></li>
-                    <li><i class="fas fa-check-circle"></i> <span data-i18n="process_step_2_b2">Architecture base de données &amp; API</span></li>
-                    <li><i class="fas fa-check-circle"></i> <span data-i18n="process_step_2_b3">Validation du parcours utilisateur</span></li>
+            </article>
+            <article class="kx-card">
+                <div class="kx-card-top"><span class="kx-num">2</span><span class="kx-fig kx-fig-2" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+                <h3 data-i18n="process_step_2_title">Design &amp; Architecture</h3>
+                <p data-i18n="process_step_2_desc">Conception de l'architecture logicielle, modélisation des données et prototypage d'interfaces UI/UX intuitives et modernes.</p>
+                <ul>
+                    <li data-i18n="process_step_2_b1">Wireframes &amp; maquettes interactives</li>
+                    <li data-i18n="process_step_2_b2">Architecture base de données &amp; API</li>
+                    <li data-i18n="process_step_2_b3">Validation du parcours utilisateur</li>
                 </ul>
-            </div>
-
-            <!-- Étape 3 -->
-            <div class="process-card">
-                <div class="process-card-top">
-                    <span class="process-step-num">03</span>
-                    <div class="process-icon">
-                        <i class="fas fa-code"></i>
-                    </div>
-                </div>
-                <h3 class="process-step-title" data-i18n="process_step_3_title">Développement &amp; Tests</h3>
-                <p class="process-step-desc" data-i18n="process_step_3_desc">Développement itératif avec du code propre, modulaire et performant, accompagné de tests continus et démonstrations régulières.</p>
-                <ul class="process-step-list">
-                    <li><i class="fas fa-check-circle"></i> <span data-i18n="process_step_3_b1">Code robuste &amp; sécurisé</span></li>
-                    <li><i class="fas fa-check-circle"></i> <span data-i18n="process_step_3_b2">Tests unitaires &amp; d'intégration</span></li>
-                    <li><i class="fas fa-check-circle"></i> <span data-i18n="process_step_3_b3">Démos &amp; retours itératifs</span></li>
+            </article>
+            <article class="kx-card">
+                <div class="kx-card-top"><span class="kx-num">3</span><span class="kx-fig kx-fig-3" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+                <h3 data-i18n="process_step_3_title">Développement &amp; Tests</h3>
+                <p data-i18n="process_step_3_desc">Développement itératif avec du code propre, modulaire et performant, accompagné de tests continus et démonstrations régulières.</p>
+                <ul>
+                    <li data-i18n="process_step_3_b1">Code robuste &amp; sécurisé</li>
+                    <li data-i18n="process_step_3_b2">Tests unitaires &amp; d'intégration</li>
+                    <li data-i18n="process_step_3_b3">Démos &amp; retours itératifs</li>
                 </ul>
-            </div>
-
-            <!-- Étape 4 -->
-            <div class="process-card">
-                <div class="process-card-top">
-                    <span class="process-step-num">04</span>
-                    <div class="process-icon">
-                        <i class="fas fa-rocket"></i>
-                    </div>
-                </div>
-                <h3 class="process-step-title" data-i18n="process_step_4_title">Déploiement &amp; Livraison</h3>
-                <p class="process-step-desc" data-i18n="process_step_4_desc">Mise en production sécurisée sur le cloud, optimisation SEO, configuration des domaines, SSL et remise d'une documentation complète.</p>
-                <ul class="process-step-list">
-                    <li><i class="fas fa-check-circle"></i> <span data-i18n="process_step_4_b1">Déploiement Cloud &amp; CI/CD</span></li>
-                    <li><i class="fas fa-check-circle"></i> <span data-i18n="process_step_4_b2">Optimisation SEO &amp; vitesse</span></li>
-                    <li><i class="fas fa-check-circle"></i> <span data-i18n="process_step_4_b3">Documentation &amp; passation claire</span></li>
+            </article>
+            <article class="kx-card">
+                <div class="kx-card-top"><span class="kx-num">4</span><span class="kx-fig kx-fig-4" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+                <h3 data-i18n="process_step_4_title">Déploiement &amp; Livraison</h3>
+                <p data-i18n="process_step_4_desc">Mise en production sécurisée sur le cloud, optimisation SEO, configuration des domaines, SSL et remise d'une documentation complète.</p>
+                <ul>
+                    <li data-i18n="process_step_4_b1">Déploiement Cloud &amp; CI/CD</li>
+                    <li data-i18n="process_step_4_b2">Optimisation SEO &amp; vitesse</li>
+                    <li data-i18n="process_step_4_b3">Documentation &amp; passation claire</li>
                 </ul>
-            </div>
-
-            <!-- Étape 5 -->
-            <div class="process-card">
-                <div class="process-card-top">
-                    <span class="process-step-num">05</span>
-                    <div class="process-icon">
-                        <i class="fas fa-shield-alt"></i>
-                    </div>
-                </div>
-                <h3 class="process-step-title" data-i18n="process_step_5_title">Suivi &amp; Maintenance</h3>
-                <p class="process-step-desc" data-i18n="process_step_5_desc">Accompagnement après le lancement, monitoring des performances, sauvegardes automatisées et évolutions selon vos besoins.</p>
-                <ul class="process-step-list">
-                    <li><i class="fas fa-check-circle"></i> <span data-i18n="process_step_5_b1">Maintenance préventive &amp; corrective</span></li>
-                    <li><i class="fas fa-check-circle"></i> <span data-i18n="process_step_5_b2">Surveillance &amp; sauvegardes</span></li>
-                    <li><i class="fas fa-check-circle"></i> <span data-i18n="process_step_5_b3">Évolution &amp; nouvelles fonctionnalités</span></li>
+            </article>
+            <article class="kx-card">
+                <div class="kx-card-top"><span class="kx-num">5</span><span class="kx-fig kx-fig-5" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+                <h3 data-i18n="process_step_5_title">Suivi &amp; Maintenance</h3>
+                <p data-i18n="process_step_5_desc">Accompagnement après le lancement, monitoring des performances, sauvegardes automatisées et évolutions selon vos besoins.</p>
+                <ul>
+                    <li data-i18n="process_step_5_b1">Maintenance préventive &amp; corrective</li>
+                    <li data-i18n="process_step_5_b2">Surveillance &amp; sauvegardes</li>
+                    <li data-i18n="process_step_5_b3">Évolution &amp; nouvelles fonctionnalités</li>
                 </ul>
-            </div>
+            </article>
         </div>
+    </div>
 
+    <div class="container">
         <!-- Call to Action Banner -->
         <div class="process-cta-banner padd-15">
             <div class="process-cta-content">
@@ -480,88 +374,54 @@
                 <h2 data-i18n="skills_title">Compétences</h2>
             </div>
         </div>
+    </div>
 
-        <div class="skills-pillars-grid padd-15">
-            <!-- Pilier 1 : Web & Backend -->
-            <div class="skill-pillar-card reveal">
-                <div class="skill-pillar-header">
-                    <div class="skill-pillar-icon">
-                        <i class="fas fa-laptop-code"></i>
-                    </div>
-                    <div class="skill-pillar-meta">
-                        <h3 class="skill-pillar-title" data-i18n="skill_p1_title">Développement Web & Backend</h3>
-                        <p class="skill-pillar-desc" data-i18n="skill_p1_desc">Applications web modernes, architectures MVC et API REST performantes.</p>
-                    </div>
-                </div>
-                <div class="skill-tags">
-                    <span class="skill-tag"><i class="fab fa-react" style="color:#61dafb"></i> React / Next.js</span>
-                    <span class="skill-tag"><i class="fab fa-node-js" style="color:#68a063"></i> Node.js</span>
-                    <span class="skill-tag"><i class="fab fa-laravel" style="color:#FF2D20"></i> Laravel / PHP</span>
-                    <span class="skill-tag"><i class="fab fa-python" style="color:#3572A5"></i> Python</span>
-                    <span class="skill-tag"><i class="fas fa-network-wired" style="color:var(--skin-color)"></i> API REST</span>
-                </div>
-            </div>
-
-            <!-- Pilier 2 : Mobile & Multiplateforme -->
-            <div class="skill-pillar-card reveal">
-                <div class="skill-pillar-header">
-                    <div class="skill-pillar-icon">
-                        <i class="fas fa-mobile-alt"></i>
-                    </div>
-                    <div class="skill-pillar-meta">
-                        <h3 class="skill-pillar-title" data-i18n="skill_p2_title">Mobile & Multiplateforme</h3>
-                        <p class="skill-pillar-desc" data-i18n="skill_p2_desc">Applications multiplateformes réactives pour Android, iOS et logiciels de bureau.</p>
-                    </div>
-                </div>
-                <div class="skill-tags">
-                    <span class="skill-tag"><i class="fas fa-mobile-alt" style="color:#54c5f8"></i> Flutter</span>
-                    <span class="skill-tag"><i class="fas fa-code" style="color:#00b4ab"></i> Dart</span>
-                    <span class="skill-tag"><i class="fab fa-android" style="color:#3ddc84"></i> Android / iOS</span>
-                    <span class="skill-tag"><i class="fas fa-desktop" style="color:#a855f7"></i> Applications Bureau</span>
-                </div>
-            </div>
-
-            <!-- Pilier 3 : Données & IA -->
-            <div class="skill-pillar-card reveal">
-                <div class="skill-pillar-header">
-                    <div class="skill-pillar-icon">
-                        <i class="fas fa-brain"></i>
-                    </div>
-                    <div class="skill-pillar-meta">
-                        <h3 class="skill-pillar-title" data-i18n="skill_p3_title">Données & Intelligence Artificielle</h3>
-                        <p class="skill-pillar-desc" data-i18n="skill_p3_desc">Gestion de bases de données relationnelles / NoSQL et intégration de modèles d'IA.</p>
-                    </div>
-                </div>
-                <div class="skill-tags">
-                    <span class="skill-tag"><i class="fas fa-database" style="color:#336791"></i> PostgreSQL</span>
-                    <span class="skill-tag"><i class="fas fa-database" style="color:#00758f"></i> MySQL</span>
-                    <span class="skill-tag"><i class="fas fa-leaf" style="color:#4db33d"></i> MongoDB</span>
-                    <span class="skill-tag"><i class="fas fa-eye" style="color:#eab308"></i> OpenCV & YOLO</span>
-                    <span class="skill-tag"><i class="fas fa-robot" style="color:#ec4899"></i> Agents IA</span>
-                </div>
-            </div>
-
-            <!-- Pilier 4 : Conception & DevOps -->
-            <div class="skill-pillar-card reveal">
-                <div class="skill-pillar-header">
-                    <div class="skill-pillar-icon">
-                        <i class="fas fa-project-diagram"></i>
-                    </div>
-                    <div class="skill-pillar-meta">
-                        <h3 class="skill-pillar-title" data-i18n="skill_p4_title">Conception & DevOps</h3>
-                        <p class="skill-pillar-desc" data-i18n="skill_p4_desc">Modélisation préalable des besoins, gestion de versions et conteneurisation.</p>
-                    </div>
-                </div>
-                <div class="skill-tags">
-                    <span class="skill-tag"><i class="fas fa-sitemap" style="color:#38bdf8"></i> UML / Merise</span>
-                    <span class="skill-tag"><i class="fab fa-git-alt" style="color:#f05032"></i> Git & GitHub</span>
-                    <span class="skill-tag"><i class="fab fa-docker" style="color:#2496ed"></i> Docker</span>
-                    <span class="skill-tag"><i class="fas fa-cloud-upload-alt" style="color:#10b981"></i> CI/CD & Vercel</span>
-                    <span class="skill-tag"><i class="fab fa-linux" style="color:#f59e0b"></i> Linux</span>
-                </div>
-            </div>
+    <div class="kx-belt belt-skills" role="region" aria-label="Compétences" tabindex="0">
+        <div class="kx-belt-track">
+            <article class="kx-card">
+                <h3 data-i18n="skill_p1_title">Développement Web &amp; Backend</h3>
+                <p data-i18n="skill_p1_desc">Applications web modernes, architectures MVC et API REST performantes.</p>
+                <ul>
+                    <li>React / Next.js</li>
+                    <li>Node.js</li>
+                    <li>Laravel / PHP</li>
+                    <li>Python</li>
+                    <li>API REST</li>
+                </ul>
+            </article>
+            <article class="kx-card">
+                <h3 data-i18n="skill_p2_title">Mobile &amp; Multiplateforme</h3>
+                <p data-i18n="skill_p2_desc">Applications multiplateformes réactives pour Android, iOS et logiciels de bureau.</p>
+                <ul>
+                    <li>Flutter</li>
+                    <li>Dart</li>
+                    <li>Android / iOS</li>
+                    <li>Applications Bureau</li>
+                </ul>
+            </article>
+            <article class="kx-card">
+                <h3 data-i18n="skill_p3_title">Données &amp; Intelligence Artificielle</h3>
+                <p data-i18n="skill_p3_desc">Gestion de bases de données relationnelles / NoSQL et intégration de modèles d'IA.</p>
+                <ul>
+                    <li>PostgreSQL</li>
+                    <li>MySQL</li>
+                    <li>MongoDB</li>
+                    <li>OpenCV &amp; YOLO</li>
+                    <li>Agents IA</li>
+                </ul>
+            </article>
+            <article class="kx-card">
+                <h3 data-i18n="skill_p4_title">Conception &amp; DevOps</h3>
+                <p data-i18n="skill_p4_desc">Modélisation préalable des besoins, gestion de versions et conteneurisation.</p>
+                <ul>
+                    <li>UML / Merise</li>
+                    <li>Git &amp; GitHub</li>
+                    <li>Docker</li>
+                    <li>CI/CD &amp; Vercel</li>
+                    <li>Linux</li>
+                </ul>
+            </article>
         </div>
-
     </div>
 </section>
 <!-- COMPÉTENCES Section End -->
@@ -574,7 +434,44 @@
                 <h2 data-i18n="portfolio_title">Mes Projets</h2>
             </div>
         </div>
+    </div>
 
+    <!-- ===== PROJET EN SCÈNE : TONTI ===== -->
+    <div class="kx-track" id="kx-tonti">
+        <div class="kx-stage">
+            <p class="kx-word" data-slice aria-hidden="true">TONTI</p>
+            <div class="kx-phone">
+                <div class="kx-shots">
+                    <img src="images/tonti-accueil.webp" width="488" height="1055" alt="Tonti : tableau de bord du président">
+                    <img src="images/tonti-creation.webp" width="488" height="1055" alt="Tonti : création d'une tontine">
+                    <img src="images/tonti-tirage.webp" width="488" height="1055" alt="Tonti : tirage au sort de l'ordre des bénéficiaires">
+                    <img src="images/tonti-tour.webp" width="488" height="1055" alt="Tonti : gestion d'un tour de tontine">
+                    <img src="images/tonti-relance.webp" width="488" height="1055" alt="Tonti : relance d'un membre par WhatsApp ou SMS">
+                </div>
+            </div>
+            <ol class="kx-steps">
+                <li><strong data-i18n="tonti_w1">Créer</strong><span data-i18n="tonti_t1">Une tontine se lance en 4 étapes.</span></li>
+                <li><strong data-i18n="tonti_w2">Tirer</strong><span data-i18n="tonti_t2">L'ordre des bénéficiaires est tiré au sort, en toute transparence.</span></li>
+                <li><strong data-i18n="tonti_w3">Suivre</strong><span data-i18n="tonti_t3">Cotisations de chaque tour, pénalités et caisse sociale.</span></li>
+                <li><strong data-i18n="tonti_w4">Relancer</strong><span data-i18n="tonti_t4">Les retardataires, par WhatsApp ou par SMS.</span></li>
+            </ol>
+            <div class="kx-end">
+                <h3 data-i18n="proj_title_8">TONTI — Application de gestion de tontines</h3>
+                <p class="kx-meta" data-i18n="proj_meta_8">Projet personnel · Application mobile · Gabon</p>
+                <p data-i18n="proj_desc_8">Application personnelle dédiée aux personnes qui font des tontines.</p>
+                <p class="kx-tech">Flutter, Dart, Supabase, Riverpod, OTP SMS</p>
+                <button type="button" class="btn" onclick="openModalFromCarousel('carousel-8', 0)" data-i18n="btn_show_images">Voir les images</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== LES AUTRES PROJETS EN SCÈNE : rempli par js/kinetic.js à partir des cartes ci-dessous ===== -->
+    <div class="kx-track" id="kx-reel" hidden>
+        <div class="kx-stage"></div>
+    </div>
+
+    <!-- Cartes : source des textes et des galeries, et affichage de secours sans animation -->
+    <div class="container kx-classic">
         <!-- Filtres -->
         <div class="portfolio-filters padd-15">
             <button class="filter-btn active" data-filter="all" data-i18n="filter_all">Tous</button>
@@ -1515,7 +1412,7 @@ document.addEventListener('keydown', function(e) {
     <div class="row">
       <div class="form-item col-12 padd-15">
         <button type="submit" class="btn" id="btnSubmitMail" data-i18n="contact_send_btn">Envoyer par Email</button>
-        <button type="button" class="btn" id="btnSendWhatsApp" style="background: #25D366; color: #ffffff; display: inline-flex; align-items: center; gap: 8px; border: none; cursor: pointer; margin-left: 10px;">
+        <button type="button" class="btn" id="btnSendWhatsApp" >
           <i class="fab fa-whatsapp" style="font-size: 1.1em;"></i> <span data-i18n="contact_send_wa_btn">Envoyer via WhatsApp</span>
         </button>
       </div>
@@ -1646,20 +1543,6 @@ document.addEventListener('keydown', function(e) {
         </div>
     </footer>
 
-    <!-- Style Switcher Start -->
-    <div class="style-switcher">
-        <div class="style-switcher-toggler s-icon">
-            <i class="fas fa-cog fa-spin"></i>
-        </div>
-        <h4 data-i18n="switcher_title">Theme couleurs</h4>
-        <div class="colors">
-            <span class="color-1" onclick="setActiveStyle('color-1')"></span>
-            <span class="color-2" onclick="setActiveStyle('color-2')"></span>
-            <span class="color-3" onclick="setActiveStyle('color-3')"></span>
-            <span class="color-4" onclick="setActiveStyle('color-4')"></span>
-        </div>
-    </div>
-    <!-- Style Switcher End -->
 
     <!-- Chatbot IA avec Avatar Animé et Voix Féminine -->
 <div id="chatbot-container">
@@ -1746,13 +1629,11 @@ document.addEventListener('keydown', function(e) {
     <!-- JS Files -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/typed.min.js" referrerpolicy="no-referrer"></script>
     <script src="js/script.js" defer></script>
-    <script src="js/style-switcher.js" defer></script>
     <script src="js/chatbot.js" defer></script>
-    <script src="js/skills-orbit.js" defer></script>
-    <script src="js/walk3d.js" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+    <script src="js/kinetic.js" defer></script>
     <script src="js/motion.js" defer></script>
 
     <!-- Animation barres de compétences -->

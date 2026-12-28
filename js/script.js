@@ -12,14 +12,26 @@ const translations = {
         nav_contact: "Contact",
 
         // Hero
+        home_lead: "Développeur Web et Mobile freelance, je crée des applications robustes, évolutives et maintenables.",
+        home_line_1: "Du backend",
+        home_line_2: "au frontend,",
+        home_line_3: "du design",
+        home_line_4: "au déploiement.",
+        tonti_w1: "Créer",
+        tonti_t1: "Une tontine se lance en 4 étapes.",
+        tonti_w2: "Tirer",
+        tonti_t2: "L'ordre des bénéficiaires est tiré au sort, en toute transparence.",
+        tonti_w3: "Suivre",
+        tonti_t3: "Cotisations de chaque tour, pénalités et caisse sociale.",
+        tonti_w4: "Relancer",
+        tonti_t4: "Les retardataires, par WhatsApp ou par SMS.",
         home_hello: "Salut, moi c'est",
-        home_iam: "Je suis",
         home_desc: "Développeur Web et Mobile freelance, je crée des applications robustes, évolutives et maintenables, du backend au frontend, en passant par le design et le déploiement. Mon portfolio présente mes projets, alliant techniques modernes, créativité et solutions concrètes, pour démontrer ma capacité à mener un projet de A à Z.",
         home_hire_me: "Engagez moi",
         stats_projects: "Projets réalisés",
         stats_years: "Ans d'expérience",
         stats_tech: "Technologies",
-        typed_strings: ["", "", "Developpeur Full-Stack", "Developpeur mobile", "Freelance"],
+        typed_strings: ["Développement logiciel", "Applications web & mobile", "Intelligence artificielle", "Maintenance informatique"],
 
         // About
         about_title: "A Propos de Moi",
@@ -194,14 +206,26 @@ const translations = {
         nav_contact: "Contact",
 
         // Hero
+        home_lead: "Freelance Web & Mobile Developer, I build robust, scalable and maintainable applications.",
+        home_line_1: "From backend",
+        home_line_2: "to frontend,",
+        home_line_3: "from design",
+        home_line_4: "to deployment.",
+        tonti_w1: "Create",
+        tonti_t1: "A savings group starts in 4 steps.",
+        tonti_w2: "Draw",
+        tonti_t2: "The payout order is drawn at random, in full transparency.",
+        tonti_w3: "Track",
+        tonti_t3: "Contributions for each round, penalties and the social fund.",
+        tonti_w4: "Remind",
+        tonti_t4: "Late members, by WhatsApp or SMS.",
         home_hello: "Hello, I am",
-        home_iam: "I am a",
         home_desc: "Freelance Web & Mobile Developer, I design and build robust, scalable, and maintainable applications from backend to frontend, design to deployment. My portfolio showcases my projects, combining modern technologies, creativity, and concrete solutions to turn ideas into reality.",
         home_hire_me: "Hire Me",
         stats_projects: "Projects Completed",
         stats_years: "Years Experience",
         stats_tech: "Technologies",
-        typed_strings: ["", "", "Full-Stack Developer", "Mobile Developer", "Freelancer"],
+        typed_strings: ["Software development", "Web & mobile apps", "Artificial intelligence", "IT maintenance"],
 
         // About
         about_title: "About Me",
@@ -439,8 +463,10 @@ function applyLanguage(lang) {
         }
         typedInstance = new Typed(".typing", {
             strings: dict.typed_strings,
-            typeSpeed: 80,
-            backSpeed: 50,
+            contentType: "text", // les « & » sont du texte, pas du HTML
+            typeSpeed: 60,
+            backSpeed: 30,
+            backDelay: 1800,
             loop: true
         });
     }

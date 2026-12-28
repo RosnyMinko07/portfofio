@@ -56,13 +56,12 @@
                 setupCursor();
                 setupMagnetic();
             }
-            prepareHero();
             setupReveals();
             setupRefresh();
         }
         runIntro(function () {
-            if (HAS_GSAP && !REDUCED) playHero();
             if (lenis) lenis.start();
+            if (window.kinetic) window.kinetic.play();
         }, lenis);
     }
 
@@ -212,54 +211,6 @@
     }
 
     /* ------------------------------------------------------------------
-       Accueil
-       ------------------------------------------------------------------ */
-    var heroParts = null;
-
-    function prepareHero() {
-        var home = document.getElementById("home");
-        if (!home) return;
-        var words = splitWords(home.querySelector(".hello"));
-        var lines = home.querySelectorAll(".my-profession, .home-info > p, .home-info > .btn, .stat-item");
-        var img = home.querySelector(".home-img");
-        heroParts = { home: home, words: words, lines: lines, img: img };
-
-        gsap.set(words, { yPercent: 115, rotate: 5 });
-        gsap.set(lines, { y: 24, autoAlpha: 0 });
-        if (img) gsap.set(img, { clipPath: "inset(100% 0% 0% 0%)" });
-    }
-
-    function playHero() {
-        if (!heroParts) return;
-        var h = heroParts;
-        var tl = gsap.timeline({ defaults: { ease: "expo.out" } });
-        tl.to(h.words, { yPercent: 0, rotate: 0, duration: 1.4, stagger: 0.05 })
-            .to(h.lines, { y: 0, autoAlpha: 1, duration: 1.1, stagger: 0.08, clearProps: "transform,opacity,visibility" }, 0.35);
-        if (h.img) {
-            tl.to(h.img, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.3, ease: "power4.inOut", clearProps: "clipPath" }, 0.1);
-        }
-
-        var mm = gsap.matchMedia();
-        mm.add("(min-width: 1024px)", function () {
-            gsap.to(h.home.querySelector(".home-info"), {
-                yPercent: -12, ease: "none",
-                scrollTrigger: { trigger: h.home, start: "top top", end: "bottom top", scrub: true }
-            });
-        });
-
-        // Le portrait suit légèrement la souris
-        if (FINE && h.img) {
-            var qx = gsap.quickTo(h.img, "x", { duration: 1.2, ease: "power3" });
-            var qy = gsap.quickTo(h.img, "y", { duration: 1.2, ease: "power3" });
-            h.home.addEventListener("pointermove", function (e) {
-                qx((e.clientX / innerWidth - 0.5) * 24);
-                qy((e.clientY / innerHeight - 0.5) * 24);
-            });
-            h.home.addEventListener("pointerleave", function () { qx(0); qy(0); });
-        }
-    }
-
-    /* ------------------------------------------------------------------
        Révélations au défilement
        ------------------------------------------------------------------ */
     function setupReveals() {
@@ -278,8 +229,8 @@
         // Blocs et cartes : apparition en cascade par groupes visibles
         var cards = [
             ".about-text", ".info-item", ".personal-info .buttons",
-            ".service-item", ".process-header-box > *", ".process-card",
-            ".skill-pillar-card", ".portfolio-filters", ".deck-controls", ".project-card",
+            ".kx-belt", ".process-header-box > *",
+            ".portfolio-filters", ".deck-controls", ".project-card",
             ".cert-card", ".contact-title", ".contact-sub-title", ".contact-info-item",
             ".contact-form .row > *", ".process-cta-action"
         ].join(",");
@@ -702,7 +653,9 @@
     }
 
     // Projets : face = capture + titre ; dos = description, technos, boutons
+    // (remplacé par la scène de js/kinetic.js quand elle est active)
     function setupProjectDeck() {
+        if (root.classList.contains("kx-on")) return;
         var section = document.getElementById("portfolio");
         if (!section) return;
         var cards = Array.prototype.slice.call(section.querySelectorAll(".project-card"));
@@ -765,32 +718,8 @@
         };
     }
 
-    // Services, processus, compétences : même paquet, cartes à lire directement
-    function setupSectionDecks() {
-        var hint = ["Glisse la carte ou utilise les flèches", "Swipe the card or use the arrows"];
-        var list = [
-            { sel: "#services .service-item", label: "Services", cls: "deck-services" },
-            { sel: "#process .process-card", label: "Processus", cls: "deck-process" },
-            { sel: "#skills .skill-pillar-card", label: "Compétences", cls: "deck-skills" }
-        ];
-        list.forEach(function (d) {
-            var cards = Array.prototype.slice.call(document.querySelectorAll(d.sel));
-            var deck = createDeck({ cards: cards, label: d.label, className: "deck-compact " + d.cls, hint: hint, cursor: "Glisser", autoHeight: true });
-            if (deck && d.cls === "deck-skills") {
-                window.skillsDeck = deck;
-                // une compétence survolée dans l'orbite fait passer sa carte au-dessus
-                new MutationObserver(function (list) {
-                    list.forEach(function (m) {
-                        if (m.target.classList.contains("is-lit")) deck.goTo(m.target);
-                    });
-                }).observe(cards[0].parentNode, { subtree: true, attributes: true, attributeFilter: ["class"] });
-            }
-        });
-    }
-
     function setupDeck() {
         setupProjectDeck();
-        setupSectionDecks();
     }
 
     /* ------------------------------------------------------------------
@@ -892,7 +821,7 @@
     }
 
     function setupMagnetic() {
-        document.querySelectorAll(".btn, .filter-btn, .lang-toggle-btn").forEach(function (el) {
+        document.querySelectorAll(".btn:not(#btnSubmitMail), .filter-btn, .lang-toggle-btn").forEach(function (el) {
             var strength = 0.25;
             var qx = gsap.quickTo(el, "x", { duration: 0.6, ease: "power3" });
             var qy = gsap.quickTo(el, "y", { duration: 0.6, ease: "power3" });
