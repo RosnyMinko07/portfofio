@@ -423,6 +423,17 @@ html:not(.kx-on) #btnSubmitMail { background: var(--red); }
 .chatbot-message.user { color: var(--ink); }
 #back-to-top { background: var(--ink); color: var(--paper); box-shadow: none; left: auto !important; right: 38px !important; bottom: 112px !important; }
 
+/* ---------- Fenêtre du CV ---------- */
+.cv-modal-box { background: var(--paper); border: 0; border-radius: 0; box-shadow: none; }
+.cv-modal-header { border-bottom: 2px solid var(--ink); }
+.cv-modal-header h3 i, .cv-fallback i { color: var(--red); }
+.cv-close-btn { flex: none; width: 40px; height: 40px; border-radius: 0; background: var(--ink); color: var(--paper); }
+.cv-close-btn:hover { background: var(--red); color: var(--ink); }
+.cv-pages { position: relative; height: 100%; overflow: auto; overscroll-behavior: contain; padding: 0 10px 10px; }
+.cv-pages canvas { display: block; width: 100%; height: auto; margin-bottom: 10px; background: #fff; }
+.cv-pages.is-zoomed canvas { width: 240%; }
+.cv-hint { position: sticky; left: 0; padding: 10px 0; font-size: 15px; font-weight: 600; text-align: center; color: var(--ink); }
+
 .site-footer { background: var(--ink); color: var(--paper); border: 0; }
 .site-footer .site-footer-left, .site-footer .site-footer-right, .site-footer .footer-logo-sm, .site-footer .footer-logo-sm span, .site-footer a { color: var(--paper); }
 
@@ -462,6 +473,8 @@ html:not(.kx-on) #btnSubmitMail { background: var(--red); }
     /* « clip » coupe ce qui dépasse sans casser position: sticky */
     .main-content, body .section, .section > .container { overflow: visible !important; overflow-x: clip !important; }
     #back-to-top { right: 18px !important; }
+    .cv-modal-header { padding: 10px 12px; gap: 10px; }
+    .cv-dl-btn { white-space: nowrap; }
 
     .kx-on .kx-statement { justify-content: flex-start; gap: 18px; padding: 9svh 16px 0; }
     .kx-lines { font-size: 19vw; }

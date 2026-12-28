@@ -212,7 +212,7 @@
                                     </div>
                                     <div class="row">
                                         <div class="buttons padd-15">
-                                            <a href="pdf/OTSINA MINKO Rodrigue cv.pdf" data-pdf="pdf/OTSINA MINKO Rodrigue cv.pdf" onclick="previewCV(event)" class="btn" target="_blank" data-i18n="about_cv_btn">Voir mon CV</a>
+                                            <a href="pdf/MINKO CV.pdf" data-pdf="pdf/MINKO CV.pdf" onclick="previewCV(event)" class="btn" target="_blank" data-i18n="about_cv_btn">Voir mon CV</a>
                                         </div>
                                     </div>
                                 </div>
@@ -906,7 +906,7 @@
         <div class="cv-modal-header">
             <h3><i class="fas fa-file-pdf"></i> <span data-i18n="cv_modal_title">CV — Rodrigue OTSINA</span></h3>
             <div class="cv-modal-actions">
-                <a id="cv-download-btn" href="pdf/OTSINA MINKO Rodrigue cv.pdf" target="_blank" download="OTSINA MINKO Rodrigue cv.pdf" class="btn cv-dl-btn">
+                <a id="cv-download-btn" href="pdf/MINKO CV.pdf" target="_blank" download="CV Rodrigue OTSINA MINKO.pdf" class="btn cv-dl-btn">
                     <i class="fas fa-download"></i> <span data-i18n="cv_modal_dl">Télécharger le CV</span>
                 </a>
                 <button class="cv-close-btn" onclick="closeCVModal()"><i class="fas fa-times"></i></button>
@@ -914,11 +914,13 @@
         </div>
         <div class="cv-modal-body">
             <iframe id="cv-iframe" src="" title="CV Rodrigue OTSINA"></iframe>
-            <!-- Fallback si iframe ne marche pas -->
+            <!-- Téléphone : le PDF est dessiné ici par pdf.js -->
+            <div class="cv-pages" id="cv-pages" hidden></div>
+            <!-- Fallback si l'aperçu ne marche pas -->
             <div class="cv-fallback" id="cv-fallback">
                 <i class="fas fa-file-pdf"></i>
                 <p data-i18n="cv_fallback_text">Aperçu non disponible sur ce navigateur.</p>
-                <a href="pdf/OTSINA MINKO Rodrigue cv.pdf" download="OTSINA MINKO Rodrigue cv.pdf" class="btn">
+                <a href="pdf/MINKO CV.pdf" download="CV Rodrigue OTSINA MINKO.pdf" class="btn">
                     <i class="fas fa-download"></i> <span data-i18n="cv_modal_dl">Télécharger le CV</span>
                 </a>
             </div>
@@ -1192,7 +1194,7 @@ document.addEventListener('keydown', function(e) {
 // ===== MODAL CV =====
 function previewCV(e) {
     if (e) e.preventDefault();
-    var pdfUrl = (e && e.currentTarget && e.currentTarget.getAttribute('data-pdf')) || 'pdf/OTSINA MINKO Rodrigue cv.pdf';
+    var pdfUrl = (e && e.currentTarget && e.currentTarget.getAttribute('data-pdf')) || 'pdf/MINKO CV.pdf';
     var modal  = document.getElementById('cv-modal');
     var iframe = document.getElementById('cv-iframe');
     var fallback = document.getElementById('cv-fallback');
@@ -1200,27 +1202,75 @@ function previewCV(e) {
 
     if (downloadBtn) downloadBtn.setAttribute('href', pdfUrl);
 
-    iframe.src = '';
+    var pages = document.getElementById('cv-pages');
+    // Les navigateurs de téléphone n'affichent pas un PDF dans une iframe
+    var mobile = /iPhone|iPad|Android/i.test(navigator.userAgent) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) ||
+        navigator.pdfViewerEnabled === false;
+
     fallback.style.display = 'none';
-    iframe.style.display = 'block';
-
-    // Tenter de charger le PDF dans l'iframe
-    iframe.src = pdfUrl;
-    iframe.onerror = function() {
-        iframe.style.display = 'none';
-        fallback.style.display = 'flex';
-    };
-
-    // Sur mobile l'iframe PDF fonctionne rarement — afficher fallback
-    if (/iPhone|iPad|Android/i.test(navigator.userAgent)) {
-        setTimeout(function() {
-            iframe.style.display = 'none';
+    pages.hidden = !mobile;
+    iframe.style.display = mobile ? 'none' : 'block';
+    if (mobile) {
+        drawCV(pdfUrl, pages).catch(function() {
+            pages.hidden = true;
             fallback.style.display = 'flex';
-        }, 800);
+        });
+    } else {
+        iframe.src = pdfUrl;
     }
 
     modal.classList.add('active');
     document.body.style.overflow = 'hidden';
+}
+
+// Charge pdf.js à la première ouverture seulement
+var pdfJs = null;
+function loadPdfJs() {
+    var base = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+    pdfJs = pdfJs || new Promise(function(resolve, reject) {
+        var el = document.createElement('script');
+        el.src = base + 'pdf.min.js';
+        el.onload = function() {
+            pdfjsLib.GlobalWorkerOptions.workerSrc = base + 'pdf.worker.min.js';
+            resolve(pdfjsLib);
+        };
+        el.onerror = function() { pdfJs = null; el.remove(); reject(new Error('pdf.js')); };
+        document.head.appendChild(el);
+    });
+    return pdfJs;
+}
+
+async function drawCV(url, box) {
+    if (box.dataset.ready === url) return;
+    var fr = window.currentLang !== 'en';
+    box.innerHTML = '<p class="cv-hint">' + (fr ? 'Chargement du CV…' : 'Loading the resume…') + '</p>';
+    var lib = await loadPdfJs();
+    var pdf = await lib.getDocument({ url: url, isEvalSupported: false }).promise;
+    var list = [];
+    for (var n = 1; n <= pdf.numPages; n++) {
+        var page = await pdf.getPage(n);
+        var canvas = document.createElement('canvas');
+        // assez fin pour rester net une fois agrandi
+        var view = page.getViewport({ scale: 1800 / page.getViewport({ scale: 1 }).width });
+        canvas.width = view.width;
+        canvas.height = view.height;
+        await page.render({ canvasContext: canvas.getContext('2d'), viewport: view }).promise;
+        list.push(canvas);
+    }
+    box.firstChild.textContent = fr ? 'Touche le CV pour agrandir' : 'Tap the resume to zoom in';
+    list.forEach(function(el) { box.appendChild(el); });
+    box.dataset.ready = url;
+    // un toucher agrandit à l'endroit touché, un second revient à la page entière
+    box.onclick = function(e) {
+        if (e.target.tagName !== 'CANVAS') return;
+        var r = e.target.getBoundingClientRect(), b = box.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        box.classList.toggle('is-zoomed');
+        var z = e.target;
+        box.scrollLeft = z.offsetLeft + x * z.offsetWidth - b.width / 2;
+        box.scrollTop = z.offsetTop + y * z.offsetHeight - b.height / 2;
+    };
 }
 
 function closeCVModal(e) {
