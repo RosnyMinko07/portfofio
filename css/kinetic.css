@@ -97,6 +97,7 @@ button, input, textarea { font-family: inherit; }
     padding: 75px 2.4vw 0;
 }
 .kx-name { display: contents; }
+.kx-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .kx-l1 { grid-column: 1 / -1; font-size: 13.4vw; margin-bottom: 2.4vw; }
 .kx-l2 { grid-column: 2; grid-row: 2; align-self: start; font-size: 11.5vw; }
 .kx-slot {
@@ -146,7 +147,7 @@ button, input, textarea { font-family: inherit; }
     pointer-events: none;
 }
 .kx-lines {
-    font-size: min(6.9vw, 17svh);
+    font-size: min(11vw, 26svh);
     word-spacing: 0.08em;
     font-weight: 900;
     font-stretch: 75%;
@@ -347,6 +348,12 @@ html:not(.kx-on) #btnSubmitMail { background: var(--red); }
 .site-header .header-container { padding: 0 2.4vw; }
 .site-header .logo a { padding: 0; font-size: 26px; font-weight: 900; font-stretch: 125%; letter-spacing: -0.04em; }
 .site-header .logo a span { font: inherit; color: inherit; }
+.logo-r { display: block; flex: none; width: auto; color: var(--red); }
+.site-header .logo a { display: flex; align-items: center; gap: 10px; }
+.site-header .logo .logo-r { height: 42px; }
+.site-footer .footer-logo-sm { display: inline-flex; align-items: center; gap: 8px; }
+.site-footer .footer-logo-sm .logo-r { height: 22px; }
+.pl-logo .logo-r { height: 1.1em; }
 .site-header .logo a::before, .site-header .logo a::after { display: none; }
 .site-header .nav { gap: 0; }
 .site-header .nav li a { color: var(--ink); font-weight: 600; border-radius: 0; padding: 7px 12px; }
@@ -369,8 +376,7 @@ html:not(.kx-on) #btnSubmitMail { background: var(--red); }
 /* ---------- Intro ---------- */
 .pl-panel-main { background: var(--ink); color: var(--paper); }
 .pl-logo { font-weight: 900; font-stretch: 125%; }
-.pl-logo .pl-em { font: inherit; letter-spacing: inherit; padding: 0; }
-.pl-tag, .pl-count { font-family: inherit; font-size: 15px; letter-spacing: 0; text-transform: none; color: var(--paper); }
+.pl-count { font-family: inherit; font-size: 15px; letter-spacing: 0; text-transform: none; color: var(--paper); }
 .pl-panel::after { display: none; }
 
 /* ---------- Le reste du site : mêmes encres, angles droits ---------- */
@@ -458,7 +464,7 @@ html:not(.kx-on) #btnSubmitMail { background: var(--red); }
     #back-to-top { right: 18px !important; }
 
     .kx-on .kx-statement { justify-content: flex-start; gap: 18px; padding: 9svh 16px 0; }
-    .kx-lines { font-size: 13.2vw; }
+    .kx-lines { font-size: 19vw; }
     .home-stats { gap: 22px; }
     .stat-label { font-size: 13px; }
 
@@ -493,6 +499,6 @@ html:not(.kx-on) #btnSubmitMail { background: var(--red); }
     .kx-l2 { font-size: 11vw; }
     .kx-slot { width: var(--sq); }
     .kx-intro { align-self: end; }
-    .kx-lines { font-size: min(8.4vw, 7.6svh); }
+    .kx-lines { font-size: min(15vw, 13svh); }
     .kx-on .kx-statement { padding-top: 7svh; gap: 12px; }
 }

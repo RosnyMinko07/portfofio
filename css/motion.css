@@ -96,16 +96,6 @@ html.is-loading body {
     animation-delay: 0.25s;
 }
 
-.pl-tag {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 11px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--text-black-700, #94a3b8);
-    opacity: 0;
-    animation: pl-fade 0.8s ease 0.6s forwards;
-}
-
 .pl-count {
     position: absolute;
     right: clamp(16px, 4vw, 48px);
@@ -300,7 +290,6 @@ html.lenis {
 @media (prefers-reduced-motion: reduce) {
     .grain { animation: none; }
     .pl-word { transform: none; animation: none; }
-    .pl-tag { opacity: 1; animation: none; }
     .roll-inner,
     .btn.btn-fill::before { transition: none; }
 }

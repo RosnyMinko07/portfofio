@@ -39,13 +39,15 @@
 
     // Mot coupé en deux moitiés horizontales qui glissent l'une contre l'autre
     function slice(el) {
-        var text = el.textContent;
+        var text = el.textContent, key = el.dataset.i18n;
         el.textContent = "";
+        delete el.dataset.i18n; // la traduction vise désormais chaque moitié
         return ["top", "bottom"].map(function (side) {
             var half = document.createElement("span");
             half.className = "kx-half kx-half-" + side;
             var inner = document.createElement("span");
             inner.textContent = text;
+            if (key) inner.dataset.i18n = key;
             half.appendChild(inner);
             el.appendChild(half);
             return half;
@@ -554,6 +556,9 @@
         var later = function () { clearTimeout(timer); timer = setTimeout(measure, 120); };
         window.addEventListener("resize", later);
         window.addEventListener("load", later);
+        // mots géants traduits : on recalcule leur taille aussitôt
+        var words = new MutationObserver(measure);
+        [hero.l1, hero.l2].forEach(function (l) { words.observe(l, { childList: true, characterData: true, subtree: true }); });
         new ResizeObserver(later).observe(document.querySelector(".main-container"));
         if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
     });

@@ -12,11 +12,10 @@ const translations = {
         nav_contact: "Contact",
 
         // Hero
-        home_lead: "Développeur Web et Mobile freelance, je crée des applications robustes, évolutives et maintenables.",
-        home_line_1: "Du backend",
-        home_line_2: "au frontend,",
-        home_line_3: "du design",
-        home_line_4: "au déploiement.",
+        home_big: "Logiciels sur mesure",
+        home_big_1: "LOGICIELS",
+        home_big_2: "SUR MESURE",
+        home_lead: "Rodrigue Otsina, je crée des applications robustes, évolutives et maintenables.",
         tonti_w1: "Créer",
         tonti_t1: "Une tontine se lance en 4 étapes.",
         tonti_w2: "Tirer",
@@ -183,7 +182,6 @@ const translations = {
         contact_error: "Erreur lors de l'envoi du message.",
 
         // Footer & Divers
-        footer_role: "Développeur Web & Mobile Freelance",
         switcher_title: "Theme couleurs",
 
         // Chatbot
@@ -206,11 +204,10 @@ const translations = {
         nav_contact: "Contact",
 
         // Hero
-        home_lead: "Freelance Web & Mobile Developer, I build robust, scalable and maintainable applications.",
-        home_line_1: "From backend",
-        home_line_2: "to frontend,",
-        home_line_3: "from design",
-        home_line_4: "to deployment.",
+        home_big: "Tailor-made software",
+        home_big_1: "TAILOR-MADE",
+        home_big_2: "SOFTWARE",
+        home_lead: "I'm Rodrigue Otsina, and I build robust, scalable and maintainable applications.",
         tonti_w1: "Create",
         tonti_t1: "A savings group starts in 4 steps.",
         tonti_w2: "Draw",
@@ -377,7 +374,6 @@ const translations = {
         contact_error: "Error sending message.",
 
         // Footer & Divers
-        footer_role: "Freelance Web & Mobile Developer",
         switcher_title: "Color Themes",
 
         // Chatbot
